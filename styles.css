@@ -269,6 +269,7 @@ dt { font-weight: 580; }
 footer { background: var(--ink); color: #fff; padding: 72px 0 36px; }
 footer h2 { font-size: clamp(3rem, 6vw, 6rem); }
 footer p { color: #c1c4ca; margin: 18px 0; font-size: 1.1rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px 48px; font-style: normal; }
 .address { gap: .45em; font-size: clamp(1.1rem, 3vw, 2rem); letter-spacing: -.04em; }
 .address .icon { color: var(--orange); }
 .foot-links { border-top: 1px solid #ffffff36; padding-top: 30px; margin-top: 60px; flex-wrap: wrap; justify-content: start; gap: 28px; font-size: .94rem; }
