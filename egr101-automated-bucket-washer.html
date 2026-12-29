@@ -12,8 +12,13 @@
     <link rel="icon" href="images/wk.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/Extras/headshot.png">
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=16">
-    <script defer src="script.js?v=15"></script>
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="styles.css?v=17">
+    <script defer src="script.js?v=17"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9XCECK2SGS"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -30,10 +35,17 @@
             <nav aria-label="Main" id="navigation">
                 <a href="index.html#experience">Experience</a>
                 <a href="index.html#projects">Projects</a>
+                <a href="index.html#skills">Skills</a>
                 <a href="index.html#about">About</a>
                 <a href="index.html#contact">Contact</a>
             </nav>
-            <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="utilities">
+                <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
+                    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+                    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                </button>
+                <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
             <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
         </div>
     </header>
@@ -85,6 +97,13 @@
                         <h2>What passed and what didn’t</h2>
                         <p>I ran cleanliness and odor checks against our design criteria. Our project poster records that 16 of 20 buckets had at least 95% of their surface area clean. That fell short of our goal of more than 90% of buckets meeting the threshold.</p>
                         <p>The odor check passed. The team recorded no detectable smell at one foot for 19 of 20 buckets.</p>
+                        <figure class="test-chart">
+                            <figcaption>Buckets meeting each criterion</figcaption>
+                            <div>Surface cleanliness <strong>16 / 20</strong></div>
+                            <meter aria-label="Surface cleanliness" min="0" max="20" value="16">80%</meter>
+                            <div>Odor <strong>19 / 20</strong></div>
+                            <meter aria-label="Odor" min="0" max="20" value="19">95%</meter>
+                        </figure>
                         <p>The prototype cut cleaning time by 43% and let one person do a job that had required four. The remaining work included improving cleaning consistency and completing durability and safety tests.</p>
                     </div>
                     <div class="media">

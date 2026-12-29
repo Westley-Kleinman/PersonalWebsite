@@ -37,21 +37,134 @@ document.addEventListener('keydown', event => {
     selectPart(null);
 });
 
-const filters = document.querySelector('.filters');
-if (filters) {
-    filters.hidden = false;
-    const projects = document.querySelectorAll('#projects .project');
-    const options = filters.querySelectorAll('button');
-    options.forEach(button => button.addEventListener('click', () => {
-        const selected = button.dataset.filter;
-        options.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-        let visible = 0;
-        projects.forEach(project => {
-            project.hidden = selected !== 'all' && !project.dataset.types.split(' ').includes(selected);
-            if (!project.hidden) visible++;
+const theme = document.querySelector('.theme-switch');
+const root = document.documentElement;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+theme.hidden = false;
+theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+});
+
+// Previews use separate buttons so one tap on the card always opens the case study.
+let playing;
+const stopOffscreen = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (!entry.isIntersecting && playing?.video === entry.target) playing.stop();
+    }
+});
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) playing?.stop();
+});
+for (const video of document.querySelectorAll('.cover video')) {
+    const card = video.closest('.interactive-card');
+    const button = card.querySelector('.preview');
+    const label = button.getAttribute('aria-label');
+    button.hidden = false;
+    stopOffscreen.observe(video);
+
+    function stop() {
+        video.pause();
+        card.classList.remove('playing');
+        button.querySelector('span').textContent = 'Play preview';
+        button.querySelector('path').setAttribute('d', 'M6 4v16l14-8z');
+        button.setAttribute('aria-label', label);
+        if (playing?.video === video) playing = null;
+    }
+    function play() {
+        playing?.stop();
+        playing = { video, stop };
+        video.currentTime = 0;
+        video.muted = true;
+        button.querySelector('span').textContent = 'Stop preview';
+        button.querySelector('path').setAttribute('d', 'M5 5h14v14H5Z');
+        button.setAttribute('aria-label', label.replace('Play', 'Stop'));
+        video.play().catch(() => { if (playing?.video === video) stop(); });
+    }
+    video.addEventListener('playing', () => card.classList.add('playing'));
+    video.addEventListener('ended', stop);
+    video.addEventListener('error', () => { stop(); button.hidden = true; });
+    button.addEventListener('click', () => playing?.video === video ? stop() : play());
+    card.querySelector('.cover').addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && !reducedMotion.matches && !navigator.connection?.saveData && playing?.video !== video) play();
+    });
+    card.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse') stop();
+    });
+}
+
+const terrain = document.querySelector('.terrain');
+if (terrain) {
+    let started = false;
+    async function loadMap() {
+        if (started) return;
+        started = true;
+        const hint = terrain.querySelector('.hint');
+        hint.textContent = 'Loading Vail terrain…';
+        try {
+            const { showTerrain } = await import('./terrain.js');
+            await showTerrain(terrain);
+        } catch {
+            hint.textContent = 'Showing the still preview. The interactive view requires WebGL and a connection to load the map.';
+        }
+    }
+    const modal = terrain.closest('dialog');
+    if (modal) {
+        const open = document.querySelector('[aria-controls="map-dialog"]');
+        const shortcut = document.createElement('button');
+        shortcut.type = 'button';
+        shortcut.setAttribute('aria-haspopup', 'dialog');
+        shortcut.setAttribute('aria-label', 'Explore Monte in 3D');
+        shortcut.setAttribute('aria-controls', modal.id);
+        shortcut.innerHTML = 'Monte ' + open.querySelector('svg').outerHTML;
+        document.getElementById('venture').replaceWith(shortcut);
+        open.hidden = false;
+        function showPreview() {
+            playing?.stop();
+            modal.showModal();
+            loadMap();
+        }
+        open.addEventListener('click', showPreview);
+        shortcut.addEventListener('click', showPreview);
+        modal.querySelector('.close-map').addEventListener('click', () => modal.close());
+        modal.addEventListener('click', event => {
+            if (event.target === modal) modal.close();
         });
-        document.querySelector('#projects [role=status]').textContent = `${visible} projects shown`;
-    }));
+    } else {
+        const nearby = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                nearby.disconnect();
+                loadMap();
+            }
+        }, { rootMargin: '350px' });
+        nearby.observe(terrain);
+    }
+}
+
+// Keep the actual numbers in the document and animate only on the first reveal.
+const results = document.querySelector('.facts');
+if (results && !reducedMotion.matches) {
+    const reveal = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        reveal.disconnect();
+        for (const value of results.querySelectorAll('dd')) {
+            const original = value.textContent;
+            const match = original.match(/^(~?)(\d+(?:\.\d+)?)( g| J| hours|%|×| MB|\+)?$/);
+            if (!match || !match[3] || Number(match[2]) < 3) continue;
+            const decimals = match[2].includes('.') ? 1 : 0;
+            const start = performance.now();
+            function update() {
+                const t = Math.min(1, (performance.now() - start) / 550);
+                const n = Number(match[2]) * (1 - (1 - t) ** 3);
+                value.textContent = t === 1 ? original : match[1] + n.toFixed(decimals) + (match[3] || '');
+                if (t < 1) requestAnimationFrame(update);
+            }
+            update();
+        }
+    });
+    reveal.observe(results);
 }
 
 // Inspect the original photographs, including the full-resolution project poster.

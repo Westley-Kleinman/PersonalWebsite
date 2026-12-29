@@ -12,8 +12,13 @@
     <link rel="icon" href="images/wk.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/Extras/headshot.png">
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=16">
-    <script defer src="script.js?v=15"></script>
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="styles.css?v=17">
+    <script defer src="script.js?v=17"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9XCECK2SGS"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -30,10 +35,17 @@
             <nav aria-label="Main" id="navigation">
                 <a href="index.html#experience">Experience</a>
                 <a href="index.html#projects">Projects</a>
+                <a href="index.html#skills">Skills</a>
                 <a href="index.html#about">About</a>
                 <a href="index.html#contact">Contact</a>
             </nav>
-            <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="utilities">
+                <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
+                    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+                    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                </button>
+                <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
             <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
         </div>
     </header>
@@ -48,7 +60,7 @@
                         <p class="role">Founder</p>
                         <p class="dates">2021 – present</p>
                         <p class="lead">I built Monte to turn ski runs and mountain bike trails into physical maps. A mountain name is the starting point for both a live 3D preview and a print-ready model.</p>
-                        <div class="buttons"><a class="button dark" href="https://monte3d.com" target="_blank" rel="noopener noreferrer">Visit Monte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+                        <div class="buttons"><a class="button primary" href="#what-monte-is-now">Explore 3D terrain ↓</a><a class="button outline" href="https://monte3d.com" target="_blank" rel="noopener noreferrer">Visit Monte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
                     </div>
                     <figure>
                         <div class="photo">
@@ -86,15 +98,32 @@
                         <p class="label">02 / 03</p>
                         <h2>Previewing the terrain</h2>
                         <p>Buyers need to see how their favorite trail sits on the mountain. I built an interactive Three.js preview into the Next.js and TypeScript storefront so they can inspect the terrain before placing an order.</p>
-                        <p>I use OpenTopography elevation data and precompute the terrain for U.S. resorts. That keeps the processing work out of the customer’s browsing session.</p>
+                        <p>I use OpenTopography elevation data and precompute the terrain for U.S. resorts. This example uses Monte’s Vail data. Each trail follows the same geographic bounds as the 120 × 120 elevation grid. Switch to the section view to see how the surface rises above the base.</p>
                     </div>
                     <div class="media">
-                        <figure>
-                            <div class="photo">
-                                <img src="images/Monte/vail-3d-preview.png" width="693" height="500" alt="The 3D preview of Vail with trails over the terrain." loading="lazy">
+                        <div class="terrain">
+                            <div class="terrain-head">
+                                <h3>Vail, Colorado</h3>
+                                <span class="label">Monte · 3D preview</span>
                             </div>
-                            <figcaption>The 3D preview of Vail with trails over the terrain.</figcaption>
-                        </figure>
+                            <div class="stage">
+                                <img src="images/Monte/vail-3d-preview.png" alt="Vail ski trail map in relief" width="693" height="500" loading="lazy">
+                                <canvas tabindex="0" aria-label="Vail terrain. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset." hidden></canvas>
+                                <div class="camera" hidden>
+                                    <button type="button" aria-label="Zoom out" data-camera="out">−</button>
+                                    <button type="button" aria-label="Zoom in" data-camera="in">+</button>
+                                    <button type="button" aria-label="Reset camera" data-camera="reset">↺</button>
+                                </div>
+                            </div>
+                            <div class="modes" role="group" aria-label="Terrain display" hidden>
+                                <button type="button" data-mode="solid" aria-pressed="true">Solid</button>
+                                <button type="button" data-mode="mesh" aria-pressed="false">Wireframe</button>
+                                <button type="button" data-mode="cut" aria-pressed="false">Section</button>
+                                <button type="button" data-mode="lift" aria-pressed="false">Exploded</button>
+                            </div>
+                            <p class="hint" role="status">Terrain preview with exaggerated elevation.</p>
+                            <small>Elevation via OpenTopography · Trails via OpenSkiMap, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></small>
+                        </div>
                     </div>
                 </section>
 

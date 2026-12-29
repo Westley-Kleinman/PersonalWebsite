@@ -12,8 +12,13 @@
     <link rel="icon" href="images/wk.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/Extras/headshot.png">
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=16">
-    <script defer src="script.js?v=15"></script>
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="styles.css?v=17">
+    <script defer src="script.js?v=17"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9XCECK2SGS"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -30,10 +35,17 @@
             <nav aria-label="Main" id="navigation">
                 <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="utilities">
+                <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
+                    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+                    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                </button>
+                <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
             <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
         </div>
     </header>
@@ -43,11 +55,12 @@
                 <div class="intro">
                     <p class="eyebrow">Mechanical Engineering</p>
                     <h1>Westley<br>Kleinman<span>.</span></h1>
-                    <p class="summary">I study mechanical engineering at <strong>Duke&nbsp;University</strong>. I’ve 3D-printed drone frames from recycled plastic and built a wheel impact tester.</p>
+                    <p class="summary">I study mechanical engineering at <strong>Duke&nbsp;University</strong>. I’ve completed two internships in R&amp;D and manufacturing. At 15, I founded <span id="venture">Monte</span> to make 3D trail maps.</p>
                     <div class="buttons">
                         <a class="button primary" href="#experience">View work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
                         <a class="button outline" href="#contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Get in touch</a>
                     </div>
+                    <p class="availability">Open to engineering roles and internships</p>
                 </div>
                 <figure class="hub">
                     <img src="images/hub.webp" width="1536" height="1024" fetchpriority="high" alt="Concept illustration of an exploded bicycle rear hub with a silver shell and an orange ratchet ring">
@@ -66,10 +79,20 @@
                         <button type="button" disabled aria-expanded="false" aria-controls="driver-note"><span>Freehub body</span></button>
                         <p id="driver-note" hidden>The cassette slides onto these splines. They transfer torque from the sprockets to the ratchet.</p>
                     </div>
-                    <figcaption><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11"/></svg> Fig. 01 &nbsp;/&nbsp; Rear hub assembly</figcaption>
+                    <figcaption><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11"/></svg> Fig. 01 &nbsp;/&nbsp; Rear hub concept</figcaption>
                 </figure>
             </div>
         </section>
+
+        <div class="affiliations">
+            <div class="wrap brands" role="group" aria-label="Education, internships and venture">
+                <a href="#about"><img class="duke" src="images/brands/duke.svg" alt="Duke University"></a>
+                <a href="re3d-internship.html"><img class="re3d" src="images/brands/re3d.png" alt="re:3D"></a>
+                <a href="boyd-cycling-internship.html"><img class="time" src="images/Internship/time_logo.jpeg" alt="Time Bicycles"></a>
+                <a href="boyd-cycling-internship.html#mold-optimization"><img class="boyd" src="images/Internship/boyd_logo.png" alt="Boyd Cycling"></a>
+                <a href="monte-3d-maps.html" class="monte">Monte</a>
+            </div>
+        </div>
 
         <section class="wrap block" id="experience">
             <div class="work-head">
@@ -84,50 +107,131 @@
                     <p class="label">May – Aug 2026 · Austin, TX</p>
                     <h3>Re:3D</h3>
                     <p class="role">R&amp;D Engineering Intern</p>
-                    <p>I turned used filter canisters into printable plastic, tested a drone frame design in SolidWorks FEA, and designed a probe mount that went into production.</p>
+                    <p>I printed a drone frame from recycled filter canisters, checked loads in SolidWorks FEA, and designed a sensor mount that went into production.</p>
                 </a>
-                <a class="project" href="boyd-cycling-internship.html">
-                    <div class="cover">
-                        <img src="images/previews/Wheel_in_mold.webp" alt="Carbon rim in the open mold at Boyd Cycling" loading="lazy">
-                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-                    </div>
-                    <p class="label">May – Aug 2025 · Greenville, SC</p>
-                    <h3>Time Bicycles &amp; Boyd Cycling</h3>
-                    <p class="role">Process Optimization &amp; Test Engineering Intern</p>
-                    <p>I built a wheel impact rig in 72 hours for 40 J tests, with capacity up to 200 J. I also revised carbon rim molds to improve resin flow.</p>
-                </a>
+                <div class="interactive-card">
+                    <a class="project" href="boyd-cycling-internship.html">
+                        <div class="cover">
+                            <img src="images/previews/Wheel_in_mold.webp" alt="Carbon rim in the open mold at Boyd Cycling" loading="lazy">
+                            <video id="boyd-clip" muted playsinline preload="none" aria-hidden="true" src="images/previews/boyd-demo.mp4"></video>
+                            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                        </div>
+                        <p class="label">May – Aug 2025 · Greenville, SC</p>
+                        <h3>Time Bicycles &amp; Boyd Cycling</h3>
+                        <p class="role">Process Optimization &amp; Test Engineering Intern</p>
+                        <p>I built a wheel impact rig in 72 hours for 40 J tests, with capacity up to 200 J. I also revised carbon rim molds to improve resin flow.</p>
+                    </a>
+                    <button class="preview" type="button" aria-controls="boyd-clip" aria-label="Play preview of wheel manufacturing and the impact rig" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
+                        <span>Play preview</span>
+                    </button>
+                </div>
             </div>
         </section>
 
         <section class="wrap block" id="projects">
             <div class="work-head">
                 <h2>Class &amp; personal projects</h2>
-                <div class="filters" role="group" aria-label="Filter projects" hidden>
-                    <button type="button" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
-                    <button type="button" data-filter="software" aria-pressed="false">Software</button>
-                </div>
             </div>
             <div class="projects">
-                <a class="project" data-types="hardware software" href="monte-3d-maps.html">
-                    <div class="cover">
-                        <img src="images/previews/monte-product-hero.webp" alt="A 3D-printed white mountain with color-coded ski trails" loading="lazy">
-                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                <div class="interactive-card">
+                    <a class="project" href="monte-3d-maps.html">
+                        <div class="cover">
+                            <img src="images/previews/monte-product-hero.webp" alt="A 3D-printed white mountain with color-coded ski trails" loading="lazy">
+                            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                        </div>
+                        <p class="label">Monte · Founder</p>
+                        <h3>3D terrain maps</h3>
+                        <p>I started Monte at 15 and built the software that turns trail data into interactive previews and 3D-printed maps.</p>
+                    </a>
+                    <button class="preview" type="button" aria-haspopup="dialog" aria-controls="map-dialog" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11"/></svg>
+                        <span>Explore 3D</span>
+                    </button>
+                </div>
+                <div class="interactive-card">
+                    <a class="project" href="egr101-automated-bucket-washer.html">
+                        <div class="cover">
+                            <img src="images/previews/GroupPhoto_EGR101.webp" alt="Our four-person team with the bucket washer at the design showcase" loading="lazy">
+                            <video id="washer-clip" muted playsinline preload="none" aria-hidden="true" src="images/previews/washer-demo.mp4"></video>
+                            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                        </div>
+                        <p class="label">CompostNow · Duke EGR 101</p>
+                        <h3>Bucket washing system</h3>
+                        <p>I led testing for a two-stage washer that cut cleaning time by 43% and reduced staffing from four people to one.</p>
+                    </a>
+                    <button class="preview" type="button" aria-controls="washer-clip" aria-label="Play preview of the bucket washer" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
+                        <span>Play preview</span>
+                    </button>
+                </div>
+            </div>
+            <dialog id="map-dialog" aria-label="Interactive Monte map">
+                <button class="close-map" type="button" aria-label="Close 3D preview">×</button>
+                <div class="terrain">
+                    <div class="terrain-head">
+                        <h3>Vail, Colorado</h3>
+                        <span class="label">Monte · 3D preview</span>
                     </div>
-                    <p class="label">Monte · Founder</p>
-                    <h3>3D terrain maps</h3>
-                    <p>I started Monte at 15 and built the software that turns trail data into interactive previews and 3D-printed maps.</p>
-                </a>
-                <a class="project" data-types="hardware" href="egr101-automated-bucket-washer.html">
-                    <div class="cover">
-                        <img src="images/previews/GroupPhoto_EGR101.webp" alt="Our four-person team with the bucket washer at the design showcase" loading="lazy">
-                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    <div class="stage">
+                        <img src="images/Monte/vail-3d-preview.png" alt="Vail ski trail map in relief" width="693" height="500" loading="lazy">
+                        <canvas tabindex="0" aria-label="Vail terrain. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset." hidden></canvas>
+                        <div class="camera" hidden>
+                            <button type="button" aria-label="Zoom out" data-camera="out">−</button>
+                            <button type="button" aria-label="Zoom in" data-camera="in">+</button>
+                            <button type="button" aria-label="Reset camera" data-camera="reset">↺</button>
+                        </div>
                     </div>
-                    <p class="label">CompostNow · Duke EGR 101</p>
-                    <h3>Bucket washing system</h3>
-                    <p>I led testing for a two-stage washer that cut cleaning time by 43% and reduced staffing from four people to one.</p>
-                </a>
-                <a class="project" data-types="software" href="duke-cycling.html">
+                    <div class="modes" role="group" aria-label="Terrain display" hidden>
+                        <button type="button" data-mode="solid" aria-pressed="true">Solid</button>
+                        <button type="button" data-mode="mesh" aria-pressed="false">Wireframe</button>
+                        <button type="button" data-mode="cut" aria-pressed="false">Section</button>
+                        <button type="button" data-mode="lift" aria-pressed="false">Exploded</button>
+                    </div>
+                    <p class="hint" role="status">Terrain preview with exaggerated elevation.</p>
+                    <small>Elevation via OpenTopography · Trails via OpenSkiMap, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></small>
+                </div>
+                <a class="text-link" href="monte-3d-maps.html">How I built Monte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </dialog>
+        </section>
+
+        <section id="skills" class="tint">
+            <div class="wrap block">
+                <h2>Technical skills</h2>
+                <div class="capabilities">
+                    <div>
+                        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 13 7v14l-13 7-13-7V9zm0 28V16L3 9m13 7 13-7"/><path class="accent" d="m10 5 13 7v6"/></svg>
+                        <h3>Design &amp; analysis</h3>
+                        <p>SolidWorks, Fusion 360, finite element analysis, and design for manufacturing.</p>
+                        <a class="text-link" href="re3d-internship.html#outcomes">Drone frame design <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                    </div>
+                    <div>
+                        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 14 7-14 7-14-7zM2 22l14 7 14-7"/><path class="accent" d="m2 16 14 7 14-7"/></svg>
+                        <h3>Manufacturing &amp; testing</h3>
+                        <p>Resin transfer molding, pellet printing, welding, laser cutting, and impact testing.</p>
+                        <a class="text-link" href="boyd-cycling-internship.html#the-guillotine-rig">Impact energy calculator <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                    </div>
+                    <div>
+                        <div class="tools" aria-hidden="true">
+                            <img alt="" src="images/brands/python.svg" width="32" height="32" loading="lazy">
+                            <img alt="" src="images/brands/blender.svg" width="32" height="32" loading="lazy">
+                            <img alt="" src="images/brands/typescript.svg" width="32" height="32" loading="lazy">
+                            <img alt="" src="images/brands/threejs.svg" width="32" height="32" loading="lazy">
+                        </div>
+                        <h3>Software &amp; mapping</h3>
+                        <p>Python, GDAL, GeoPandas, Blender, TypeScript, Next.js, and Three.js.</p>
+                        <a class="text-link" href="monte-3d-maps.html#what-monte-is-now">Interactive terrain <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap block" id="beyond">
+            <div class="work-head">
+                <h2>Beyond engineering</h2>
+            </div>
+            <div class="projects">
+                <a class="project" href="duke-cycling.html">
                     <div class="cover club-cover">
                         <div class="club-logo" aria-hidden="true">
                             <img src="images/Extras/duke-cycling.png" width="512" height="512" alt="" loading="lazy">
@@ -139,7 +243,7 @@
                     <h3>Club ride platform</h3>
                     <p>I led a club of 50+ cyclists and built a site for proposing rides, finding routes, and planning races.</p>
                 </a>
-                <a class="project" data-types="software" href="ai-side-quests.html">
+                <a class="project" href="ai-side-quests.html">
                     <div class="cover games-cover">
                         <img src="images/Games/side-quests.svg" alt="Playful AI robot with a game controller" loading="lazy">
                         <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
@@ -148,8 +252,20 @@
                     <h3>AI side quests</h3>
                     <p>For fun, I used AI to build a blackjack trainer and a kart racer that turns phones into controllers.</p>
                 </a>
+                <div class="project">
+                    <div class="cover cyber-cover" aria-hidden="true">
+                        <svg viewBox="0 0 180 130" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                            <path d="M90 10 136 25V59Q136 98 90 119Q44 98 44 59V25Z" fill="#192d30"/>
+                            <path d="M90 21 126 33V59Q126 91 90 108Q54 91 54 59V33Z" stroke="#9cdabe" stroke-width="2"/>
+                            <path d="m68 47 15 13-15 13m22 0h19" stroke="white" stroke-width="6"/>
+                            <path d="M37 99Q8 80 13 46m10 38L7 80m10-9L5 62m9 2 11-12m-5 25 10-10m1 27 5-13M143 99q29-19 24-53m-10 38 16-4m-10-9 12-9m-9 2-11-12m5 25-10-10m-1 27-5-13"/>
+                        </svg>
+                    </div>
+                    <p class="label">CyberPatriot · Team founder</p>
+                    <h3>Three state championships</h3>
+                    <p>I developed cybersecurity training for 15+ students across three teams. We won state titles in 2021, 2023, and 2024.</p>
+                </div>
             </div>
-            <span role="status" class="sr-only"></span>
         </section>
 
         <section class="wrap block split" id="about">
@@ -162,12 +278,6 @@
                 <p class="role">B.S. in Mechanical Engineering · Expected May 2028</p>
                 <p>Innovation &amp; Entrepreneurship Certificate · 3.88 GPA</p>
                 <p class="bio">I grew up racing mountain bikes in Arkansas and was one of three cyclists selected to represent Maccabi USA at the Pan-American Games in Buenos Aires. As a rider, I wanted to know how much of a hit a lightweight wheel could take. At Boyd, I got to build the machine to find out.</p>
-                <p class="bio">Before Duke, I founded a CyberPatriot team and developed training for more than 15 students across three teams. We won three state championships.</p>
-                <dl class="skills">
-                    <div><dt>Design &amp; analysis</dt><dd>SolidWorks, finite element analysis (FEA), Fusion 360</dd></div>
-                    <div><dt>Manufacturing</dt><dd>Composite molding, pellet extrusion, 3D printing, welding</dd></div>
-                    <div><dt>Software</dt><dd>Python, GDAL, Blender, TypeScript, Next.js, Three.js</dd></div>
-                </dl>
                 <a class="text-link" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">View resume (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
         </section>
