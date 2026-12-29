@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 256" role="img" aria-labelledby="title">
+  <title id="title">AI robot with a game controller</title>
+  <defs>
+    <path id="spark" d="M0-23Q3-3 20 0Q3 3 0 23Q-3 3-20 0Q-3-3 0-23"/>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#eae7ff"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="235" rx="98" ry="9" fill="#331b62" opacity=".12"/>
+  <use href="#spark" transform="translate(49 78)" fill="#6c40e6"/>
+  <use href="#spark" transform="translate(259 46) scale(.8)" fill="#ff591e"/>
+  <use href="#spark" transform="translate(278 150) scale(.65)" fill="#6c40e6"/>
+  <g stroke="#211934" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-7 160 110)">
+      <path d="M160 53V28"/>
+      <circle cx="160" cy="22" r="11" fill="#ff692e"/>
+      <rect x="61" y="83" width="198" height="44" rx="14" fill="#9264fc"/>
+      <rect x="78" y="46" width="164" height="114" rx="44" fill="url(#shell)"/>
+      <rect x="96" y="67" width="128" height="68" rx="29" fill="#211934"/>
+      <g fill="none" stroke="#fff">
+        <path d="M126 93v14m55-10 14 4-14 5" stroke-width="9"/>
+        <path d="M150 111q10 12 20 0" stroke-width="5"/>
+      </g>
+    </g>
+    <path fill="#ff6329" d="M160 153c-28 0-42-13-61-4-16 8-24 42-24 61 0 21 22 27 36 11l14-16h70l14 16c14 16 36 10 36-11 0-19-8-53-24-61-19-9-33 4-61 4Z"/>
+    <path d="M105 176h24m-12-12v24" stroke-width="9"/>
+    <circle cx="199" cy="182" r="6" fill="#211934" stroke="none"/>
+    <circle cx="213" cy="169" r="6" fill="#211934" stroke="none"/>
+    <path d="m148 185 7-16 7 16m-11-6h8m12-10v16" stroke-width="4.5" fill="none"/>
+  </g>
+</svg>

@@ -40,7 +40,7 @@ document.addEventListener('keydown', event => {
 const filters = document.querySelector('.filters');
 if (filters) {
     filters.hidden = false;
-    const projects = document.querySelectorAll('.project');
+    const projects = document.querySelectorAll('#projects .project');
     const options = filters.querySelectorAll('button');
     options.forEach(button => button.addEventListener('click', () => {
         const selected = button.dataset.filter;

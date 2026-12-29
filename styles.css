@@ -88,7 +88,7 @@ main > section h2::before {
 .primary { color: #141414; background: var(--orange); font-weight: 620; }
 .outline { box-shadow: inset 0 0 0 1px #bfc1c4; }
 .text-link, .back-top { gap: .55em; font-weight: 550; }
-.text-link .icon, .back-top .icon, .job .icon { width: 1em; height: 1em; }
+.text-link .icon, .back-top .icon { width: 1em; height: 1em; }
 
 /* Navigation */
 header { position: sticky; top: 0; background: rgb(255 255 255 / 96%); box-shadow: 0 1px 0 var(--line); z-index: 10; }
@@ -201,10 +201,10 @@ nav a { font-size: .94rem; font-weight: 510; padding: 12px 0; }
 .part:has([aria-expanded="true"]) { z-index: 1; }
 .part button:disabled, .part button:disabled * { cursor: auto; }
 
-/* Selected work */
-#projects { padding-top: clamp(42px, 3.7vw, 62px); }
-.work-head, .job, .foot-links { display: flex; align-items: center; justify-content: space-between; }
-.work-head { margin-bottom: 32px; gap: 22px; }
+/* Work experience and projects */
+#experience, #projects { padding-block: clamp(42px, 3.7vw, 62px) clamp(56px, 5vw, 80px); border-bottom: 1px solid var(--line); }
+.work-head, .foot-links { display: flex; align-items: center; justify-content: space-between; }
+.work-head { margin-bottom: 32px; gap: 22px; flex-wrap: wrap; }
 .filters { display: flex; gap: 6px; }
 .filters button {
     font-size: .875rem;
@@ -215,13 +215,32 @@ nav a { font-size: .94rem; font-weight: 510; padding: 12px 0; }
     transition: color .2s, background .2s;
 }
 .filters button[aria-pressed="true"] { background: var(--ink); color: white; }
-.projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 48px var(--gap); }
-.cover { aspect-ratio: 1.4; background: #ebebeb; border-radius: 15px; position: relative; overflow: hidden; }
+.projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 48px var(--gap); }
+.cover { aspect-ratio: 1.85; background: #ebebeb; border-radius: 15px; position: relative; overflow: hidden; }
 .cover img { height: 100%; object-fit: cover; transition: transform .5s; }
-.project:nth-child(2) img { object-position: 50% 59%; }
-.project:nth-child(3) img { object-position: 50% 38%; }
-.project:nth-child(5) img, .case-grid img[src*="start_line"] { object-position: center 15%; }
-.project:last-child img { object-position: left; }
+.cover img[src*="drone-frame"] { object-position: center 59%; }
+.cover img[src*="monte-product"] { object-position: center 40%; }
+.case-grid img[src*="start_line"] { object-position: center 15%; }
+.club-cover, .games-cover { display: grid; place-items: center; container-type: inline-size; }
+.club-cover {
+    background: linear-gradient(118deg, #dce7fc 13%, #f5f8ff 13% 15%, #e8efff 15% 16%, transparent 16% 84%, #e8efff 84% 85%, #f5f8ff 85% 87%, #dce7fc 87%), #eef4ff;
+}
+.club-logo { display: flex; gap: 2cqw; align-items: center; transition: transform .5s; }
+.club-logo img { width: 26cqw; height: auto; }
+.club-logo b {
+    color: #123669;
+    font-size: 13cqw;
+    line-height: .87;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -.06em;
+    transform: skew(-10deg);
+}
+.club-logo small { display: block; margin-top: 1.4cqw; font-size: 5.2cqw; letter-spacing: .13em; color: #245397; }
+.games-cover {
+    background: radial-gradient(circle, #cfc2f3 1px, transparent 1.3px) center / 20px 20px, #eee9ff;
+}
+.games-cover img { width: 49%; height: auto; }
 .cover span, .zoom {
     position: absolute;
     top: 16px;
@@ -239,9 +258,6 @@ nav a { font-size: .94rem; font-weight: 510; padding: 12px 0; }
 .project p:last-child { margin-top: 9px; }
 .split { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap); }
 .tint { border-top: 1px solid var(--line); }
-.job { align-items: start; gap: 20px; }
-.job + .job { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 30px; }
-.job .icon { vertical-align: middle; margin-left: .2em; }
 .role { margin: 8px 0; font-weight: 560; color: var(--ink); }
 .dates { font-size: .77rem; letter-spacing: .01em; text-transform: none; white-space: nowrap; text-align: right; line-height: 1.8; }
 .portrait { max-width: 260px; margin-top: 30px; border-radius: 14px; }
@@ -370,10 +386,10 @@ dialog figcaption { color: white; }
     .button:hover { transform: translateY(-2px); }
     .dark:hover, .outline:hover { background: var(--ink); color: white; }
     .primary:hover { background: #ff703a; }
-    nav a:hover, .text-link:hover, .job:hover h3, .back-top:hover, .address:hover { color: #c6400c; }
+    nav a:hover, .text-link:hover, .back-top:hover, .address:hover { color: #c6400c; }
     footer a:hover { color: var(--orange) !important; }
     .filters button[aria-pressed=false]:hover { background: var(--paper); color: var(--ink); }
-    .project:hover .cover img { transform: scale(1.05); }
+    .project:hover .cover > img, .project:hover .club-logo { transform: scale(1.05); }
     .project:hover .cover span, .photo:hover .zoom { background: var(--orange); transform: rotate(12deg); }
 }
 @media (max-width: 1080px) {
@@ -382,12 +398,9 @@ dialog figcaption { color: white; }
     .hub { width: 101%; }
     .projects { row-gap: 36px; }
     .button { padding-inline: 17px; }
-    .job { flex-direction: column-reverse; gap: 8px; }
     .dates { color: var(--text); text-align: left; }
-    .dates br { display: none; }
 }
 @media (max-width: 900px) {
-    .projects { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .split { grid-template-columns: 1fr; gap: 32px; }
     .portrait { max-width: 170px; }
     .intro h1 { font-size: 8.1vw; }
@@ -424,7 +437,7 @@ dialog figcaption { color: white; }
     .part button::before { width: 7px; height: 7px; }
     .part p { font-size: .8rem; }
     .block { padding-block: 48px; }
-    .work-head { margin-bottom: 22px; flex-wrap: wrap; gap: 18px; }
+    .work-head { margin-bottom: 22px; gap: 18px; }
     .filters button { padding: 9px 16px; }
     .cover { border-radius: 12px; }
     .label { margin-top: 18px; }
