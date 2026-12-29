@@ -1,274 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Monte (monte3d.com) — live DTC brand for premium 3D-printed topographic ski resort and mountain bike trail maps. Next.js 14, TypeScript, Three.js / react-three-fiber storefront with custom GIS and Blender print pipelines by Westley Kleinman.">
-    <meta name="keywords" content="Monte, monte3d.com, 3D printed maps, topographic maps, ski resort maps, mountain bike trail maps, Next.js 14, TypeScript, Tailwind, Three.js, react-three-fiber, OpenTopography, GIS, geopandas, GDAL, Blender, DTC e-commerce, Westley Kleinman">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D terrain maps | Westley Kleinman</title>
+    <meta name="description" content="I built Monte to turn ski runs and mountain bike trails into physical maps. A mountain name is the starting point for both a live 3D preview and a print-ready model.">
     <meta name="author" content="Westley Kleinman">
-    <title>Monte | Premium 3D-Printed Trail Maps at monte3d.com | Westley Kleinman</title>
-    <link rel="icon" type="image/png" sizes="512x512" href="images/Extras/headshot.png?v=20260323">
-    <link rel="icon" type="image/png" sizes="192x192" href="images/Extras/headshot.png?v=20260323">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/Extras/headshot.png?v=20260323">
-    <link rel="apple-touch-icon" href="images/Extras/headshot.png?v=20260323">
-    <meta name="theme-color" content="#101820">
-    
-    <link rel="stylesheet" href="styles.css?v=12">
-    <link rel="stylesheet" href="theme.css?v=2">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <meta property="og:title" content="3D terrain maps | Westley Kleinman">
+    <meta property="og:description" content="I built Monte to turn ski runs and mountain bike trails into physical maps. A mountain name is the starting point for both a live 3D preview and a print-ready model.">
+    <meta property="og:image" content="https://westleykleinman.com/images/Monte/monte-product-hero.jpg">
+    <link rel="icon" href="images/wk.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/Extras/headshot.png">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=14">
+    <script defer src="script.js?v=14"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9XCECK2SGS"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-9XCECK2SGS');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9XCECK2SGS');
     </script>
-    <style>
-        /* Monte fog-gray accent only — band/card structure lives in styles.css. */
-        .specs-card--dark {
-            --specs-grad-a: #5a6570;
-            --specs-grad-b: #3d4650;
-            --specs-accent: #c5ced6;
-        }
-    </style>
 </head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html" class="logo-text">WK</a>
-            </div>
-            <div class="nav-menu">
-                <a href="index.html#home" class="nav-link">Home</a>
-                <a href="index.html#experience" class="nav-link">Work</a>
-                <a href="index.html#projects" class="nav-link active">Projects</a>
-                <a href="index.html#about" class="nav-link">About</a>
-                <a href="index.html#contact" class="nav-link">Contact</a>
-                <a href="https://linkedin.com/in/westley-kleinman-154048332" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-                <a href="https://github.com/Westley-Kleinman" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-                <a href="resume.pdf?v=20260805" class="nav-cta" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
-            </div>
-            <button class="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
+<body id="home">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap bar">
+            <a class="logo" href="index.html#home" aria-label="Westley Kleinman home"><svg width="66" height="32" viewBox="0 0 77 34" fill="currentColor" aria-hidden="true"><path d="M0 1h8.6l.6 20L19 1h7l1.5 20L36 1h9L29.3 33h-8.6l-1.6-18.2L10.3 33H1.5ZM47.5 1h9l-3.1 13L67 1h10L60.6 16.3 69 33H58.7L52.8 21l-2.5 2.2L48 33h-9z"/></svg></a>
+            <nav aria-label="Main" id="navigation">
+                <a href="index.html#projects">Work</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
         </div>
-    </nav>
-
-    <main id="main-content" class="main-content">
-        <section class="project-hero">
-            <div class="container">
-                <div class="project-hero-content">
-                    <div class="project-hero-text">
-                        <div class="project-breadcrumb">
-                            <a href="index.html">Portfolio</a>
-                            <span>/</span>
-                            <span>Monte</span>
-                        </div>
-                        <h1 class="hero-name">Monte</h1>
-                        <p class="hero-subtitle">Live DTC Brand · Premium 3D Trail Maps</p>
-                        <p class="hero-description">
-                            Monte is a live direct-to-consumer brand at <a href="https://monte3d.com" target="_blank" rel="noopener noreferrer">monte3d.com</a>, selling premium 3D-printed topographic maps of ski resorts and mountain bike trail systems — an operating product with a full e-commerce stack, not a portfolio demo.
-                        </p>
-                        <div class="link-row">
-                            <a href="https://monte3d.com" target="_blank" rel="noopener noreferrer" class="nav-cta inline-block">Shop monte3d.com</a>
-                        </div>
+    </header>
+    <main id="main-content">
+        <article class="case">
+            <div class="tint">
+                <div class="wrap case-grid">
+                    <div>
+                        <a class="return text-link" href="index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg> All work</a>
+                        <p class="eyebrow">Monte</p>
+                        <h1>3D terrain maps<span>.</span></h1>
+                        <p class="role">Founder</p>
+                        <p class="dates">2021 – present</p>
+                        <p class="lead">I built Monte to turn ski runs and mountain bike trails into physical maps. A mountain name is the starting point for both a live 3D preview and a print-ready model.</p>
+                        <div class="buttons"><a class="button dark" href="https://monte3d.com" target="_blank" rel="noopener noreferrer">Visit Monte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
                     </div>
-                    <div class="project-image">
-                        <img src="images/Monte/monte-product-hero.jpg" alt="Monte 3D-printed topographic trail map of a mountain with colour-coded elevation bands" width="1400" height="1200" decoding="async">
-                    </div>
+                    <figure>
+                        <div class="photo">
+                            <img src="images/Monte/monte-product-hero.jpg" width="1400" height="1200" alt="A 3D-printed white mountain with color-coded ski trails" fetchpriority="high">
+                        </div>
+                    </figure>
                 </div>
             </div>
-        </section>
+            <div class="wrap">
+                <dl class="facts">
+                    <div><dt>Age when I started</dt><dd>15</dd></div>
+                    <div><dt>Ski trail dataset</dt><dd>395 MB</dd></div>
+                    <div><dt>Early sales revenue</dt><dd>4 figures</dd></div>
+                </dl>
 
-        <section class="case-brief" aria-label="Project at a glance"><div class="container"><p class="case-kicker">At a glance / monte 3d maps</p><dl><div><dt>Context</dt><dd>Make terrain and trail data into physical topographic maps.</dd></div><div><dt>Role</dt><dd>Founder of Monte.</dd></div><div><dt>Process</dt><dd>Build a storefront, terrain previews, and a GIS-to-STL production pipeline.</dd></div><div><dt>Technical decision</dt><dd>Use Next.js / Three.js for previews and Python / Blender for production.</dd></div><div><dt>Result</dt><dd>A live direct-to-consumer brand at monte3d.com.</dd></div></dl></div></section>
-        <nav class="case-index" aria-label="On this page"><div class="container case-index-inner"><span class="case-index-title">In this case study</span><div class="case-index-links"><a href="#platform-pipeline">Platform &amp; Pipeline</a><a href="#origin">Origin</a><a href="#what-monte-is-now">What Monte Is Now</a><a href="#see-it-live">See it live</a></div></div></nav>
-
-
-        <section class="project-section" id="platform-pipeline">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Platform &amp; Pipeline</h2>
-                    <p class="section-subtitle">Storefront, GIS automation, and print-ready production</p>
-                </div>
-                
-                <div class="project-overview-grid">
-                    <div class="overview-content">
-                        <h3>Full-Stack Storefront</h3>
-                        <p>
-                            Next.js 14 / TypeScript / Tailwind storefront with live 3D terrain preview (Three.js / react-three-fiber) driven by OpenTopography elevation data, plus a pre-generation terrain cache for U.S. resorts so buyers can inspect the product before purchase.
-                        </p>
-                        
-                        <h3>GIS Pipeline</h3>
-                        <p>
-                            Automated Python (geopandas / GDAL) replaced manual QGIS. The pipeline parses a 395MB OpenSkiMap GeoPackage via a custom WKB binary geometry parser, and extends to OSM / Overpass Turbo for mountain bike trail systems.
-                        </p>
-
-                        <h3>Print Pipeline</h3>
-                        <p>
-                            A proprietary Blender / TrailPrint3D workflow turns GIS outputs into print-ready STL files — software-defined manufacturing without per-order manual modeling. Multi-material print profiles (flow ratio, pressure advance, infill) are calibrated per elevation band to hold dimensional accuracy across the model.
-                        </p>
-
-                        <h3>Brand</h3>
-                        <p>
-                            Premium DTC positioning (Arc'teryx / Aesop-tier) with a cool fog-gray palette across product and digital surface.
-                        </p>
-                        
-                        <div class="analysis-image analysis-image-spaced">
-                            <img src="images/Monte/vail-3d-preview.png" alt="Screenshot of the Monte storefront's interactive Three.js terrain preview for a ski resort" class="analysis-image-full" loading="lazy" decoding="async" width="693" height="500">
-                            <div class="analysis-caption">Interactive 3D Terrain Preview</div>
-                            <p class="analysis-desc">Three.js resort preview from real elevation and trail data.</p>
-                        </div>
+                <section class="chapter" id="platform-pipeline">
+                    <div>
+                        <p class="label">01 / 03</p>
+                        <h2>From map data to mesh</h2>
+                        <p>My first workflow involved manually extracting trail data in QGIS. To handle more mountains, I wrote a Python pipeline using GDAL and GeoPandas. A custom geometry parser reads trails from a 395 MB OpenSkiMap GeoPackage. For mountain biking, I use OpenStreetMap data from Overpass.</p>
+                        <p>I bring the trails and elevation data into Blender and TrailPrint3D to generate STL files. I tuned flow ratio, pressure advance, and infill for each elevation band to keep the printed features dimensionally accurate.</p>
                     </div>
-                    
-                    <div class="overview-specs">
-                        <div class="specs-card specs-card--dark">
-                            <h4>Stack</h4>
-                            <div class="spec-grid">
-                                <div class="spec-item">
-                                    <span class="spec-label">Web</span>
-                                    <span class="spec-value">Next.js 14 / TypeScript / Tailwind</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">3D Preview</span>
-                                    <span class="spec-value">Three.js / react-three-fiber</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">GIS</span>
-                                    <span class="spec-value">Python · geopandas / GDAL</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Elevation</span>
-                                    <span class="spec-value">OpenTopography + resort cache</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Trails</span>
-                                    <span class="spec-value">OpenSkiMap · OSM / Overpass</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Production</span>
-                                    <span class="spec-value">Blender / TrailPrint3D → STL</span>
-                                </div>
+                    <div class="media">
+                        <figure>
+                            <div class="photo">
+                                <img src="images/Monte/blender_model.png" width="1200" height="841" alt="Trail geometry over the terrain mesh in Blender." loading="lazy">
                             </div>
-                        </div>
+                            <figcaption>Trail geometry over the terrain mesh in Blender.</figcaption>
+                        </figure>
                     </div>
-                </div>
-            </div>
-        </section>
+                </section>
 
-        <section class="project-section bg-secondary" id="origin">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Origin</h2>
-                    <p class="section-subtitle">Validation phase Monte was built on — not the current product</p>
-                </div>
-                
-                <div class="project-overview-grid">
-                    <div class="overview-content">
-                        <h3>Started at 15</h3>
-                        <p>
-                            The venture began at age 15 and grew through high school: a provisional patent on the 3D topographic process, four-figure revenue, and distribution partnerships with Visit Hot Springs and Arkansas NICA. That early traction validated demand before the Monte rebrand and full platform rebuild.
-                        </p>
+                <section class="chapter" id="what-monte-is-now">
+                    <div>
+                        <p class="label">02 / 03</p>
+                        <h2>Previewing the terrain</h2>
+                        <p>Buyers need to see how their favorite trail sits on the mountain. I built an interactive Three.js preview into the Next.js and TypeScript storefront so they can inspect the terrain before placing an order.</p>
+                        <p>I use OpenTopography elevation data and precompute the terrain for U.S. resorts. That keeps the processing work out of the customer’s browsing session.</p>
                     </div>
-                    
-                    <div class="overview-specs">
-                        <div class="specs-card specs-card--dark">
-                            <h4>Early Validation</h4>
-                            <div class="achievement-list">
-                                <div class="achievement-item">
-                                    <i class="fas fa-certificate" aria-hidden="true"></i>
-                                    <span>Provisional Patent</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-dollar-sign" aria-hidden="true"></i>
-                                    <span>Four-Figure Revenue</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
-                                    <span>Visit Hot Springs</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-bicycle" aria-hidden="true"></i>
-                                    <span>Arkansas NICA</span>
-                                </div>
+                    <div class="media">
+                        <figure>
+                            <div class="photo">
+                                <img src="images/Monte/vail-3d-preview.png" width="693" height="500" alt="The 3D preview of Vail with trails over the terrain." loading="lazy">
                             </div>
-                        </div>
+                            <figcaption>The 3D preview of Vail with trails over the terrain.</figcaption>
+                        </figure>
                     </div>
-                </div>
-            </div>
-        </section>
+                </section>
 
-        <section class="project-section achievements-band" id="what-monte-is-now">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">What Monte Is Now</h2>
-                    <p class="section-subtitle">Operating brand and production system</p>
-                </div>
-                <div class="achievements-cards">
-                    <div class="achievement-glass">
-                        <div class="achievement-icon-wrap"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
-                        <h3>Full-Stack Platform</h3>
-                        <p>Next.js 14 storefront with live Three.js elevation previews and a pre-cached U.S. resort terrain library</p>
+                <section class="chapter" id="origin">
+                    <div>
+                        <p class="label">03 / 03</p>
+                        <h2>Starting at 15</h2>
+                        <p>I started making topographic maps in high school. I filed a provisional patent application for the process and secured distribution partnerships with Visit Hot Springs and Arkansas NICA.</p>
+                        <p>Those early sales reached four figures. I went on to rebuild the product and storefront under the Monte name.</p>
+                        <div id="see-it-live"><a class="text-link" href="https://monte3d.com" target="_blank" rel="noopener noreferrer">Explore the maps <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
                     </div>
-                    <div class="achievement-glass">
-                        <div class="achievement-icon-wrap"><i class="fas fa-globe" aria-hidden="true"></i></div>
-                        <h3>Live DTC Channel</h3>
-                        <p>Premium fog-gray brand shipping ski and MTB maps worldwide from monte3d.com</p>
-                    </div>
-                    <div class="achievement-glass">
-                        <div class="achievement-icon-wrap"><i class="fas fa-industry" aria-hidden="true"></i></div>
-                        <h3>Print-Ready Pipeline</h3>
-                        <p>Headless GIS + proprietary Blender / TrailPrint3D path from trail data to STL</p>
-                    </div>
-                </div>
+                </section>
+                <a class="next" href="egr101-automated-bucket-washer.html">
+                    <span class="label">Next project</span>
+                    <strong>Bucket washing system <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong>
+                </a>
             </div>
-        </section>
-
-        <section class="project-section monte-cta-band" id="see-it-live">
-            <div class="container">
-                <h2 class="section-title">See it live</h2>
-                <p>Browse resorts, preview terrain in 3D, and order a physical map at monte3d.com.</p>
-                <a href="https://monte3d.com" target="_blank" rel="noopener noreferrer" class="nav-cta inline-block">Visit monte3d.com</a>
-                <p class="text-center back-link-row">
-                    <a href="index.html#projects" class="back-link">&larr; Back to projects</a>
-                </p>
-            </div>
-        </section>
-
-        <aside class="case-next"><div class="container case-next-inner"><div><small>Continue exploring</small><a href="egr101-automated-bucket-washer.html">Bucket Washing System ↗</a></div><a class="back-link" href="index.html#projects">← All projects</a></div></aside>
+        </article>
     </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-left">
-                    <div class="footer-logo">
-                        <a href="index.html" class="logo-text">WK</a>
-                    </div>
-                    <p class="footer-text">
-                        Mechanical Engineering Student at Duke University.<br>
-                        Building mechanical systems and product software.
-                    </p>
-                </div>
-                <div class="footer-right">
-                    <div class="footer-links">
-                        <a href="index.html">Home</a>
-                        <a href="index.html#experience">Work</a>
-                        <a href="index.html#projects">Projects</a>
-                        <a href="index.html#about">About</a>
-                        <a href="index.html#contact">Contact</a>
-                        <a href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Westley Kleinman. All rights reserved.</p>
+    <footer id="contact">
+        <div class="wrap">
+            <h2>Get in touch<span>.</span></h2>
+            <p>I’m open to mechanical engineering roles and internships.</p>
+            <a class="address" href="mailto:westley.kleinman@duke.edu">westley.kleinman@duke.edu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="foot-links">
+                <a class="text-link" href="https://linkedin.com/in/westley-kleinman-154048332" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="text-link" href="https://github.com/Westley-Kleinman" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="text-link" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="back-top" href="#home">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
             </div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

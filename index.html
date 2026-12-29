@@ -1,480 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Westley Kleinman - Mechanical Engineering student at Duke University (B.S. expected May 2028). R&D engineering intern at Re:3D; founder of Monte (monte3d.com); process optimization and test engineering intern at Time Bicycles / Boyd Cycling.">
-    <meta name="keywords" content="Westley Kleinman, mechanical engineer, Duke University, Innovation Entrepreneurship, Re:3D, rPP, FGF pellet printing, Boyd Cycling, Time Bicycles, Monte, monte3d.com, topographic maps, Next.js, Three.js, carbon rim testing, SolidWorks, FEA, RTM process, product development">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Westley Kleinman | Mechanical Engineering at Duke University</title>
+    <meta name="description" content="Mechanical engineering student at Duke University. Explore my work in composites, additive manufacturing, test equipment, and product development.">
     <meta name="author" content="Westley Kleinman">
-    <title>Westley Kleinman | Mechanical Engineering | Duke University</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="512x512" href="images/Extras/headshot.png?v=20260323">
-    <link rel="icon" type="image/png" sizes="192x192" href="images/Extras/headshot.png?v=20260323">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/Extras/headshot.png?v=20260323">
-    <link rel="apple-touch-icon" href="images/Extras/headshot.png?v=20260323">
-    <meta name="theme-color" content="#101820">
-    
-    <link rel="stylesheet" href="styles.css?v=13">
-    <link rel="stylesheet" href="theme.css?v=2">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google tag (gtag.js) -->
+    <meta property="og:title" content="Westley Kleinman | Mechanical Engineering at Duke University">
+    <meta property="og:description" content="Mechanical engineering student at Duke University. Explore my work in composites, additive manufacturing, test equipment, and product development.">
+    <meta property="og:image" content="https://westleykleinman.com/images/Extras/headshot.png">
+    <link rel="icon" href="images/wk.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/Extras/headshot.png">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=14">
+    <script defer src="script.js?v=14"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9XCECK2SGS"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-9XCECK2SGS');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9XCECK2SGS');
     </script>
-
 </head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <!-- Animated Background -->
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">WK</span>
-            </div>
-            <div class="nav-menu">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#experience" class="nav-link">Work</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#contact" class="nav-link">Contact</a>
-                <a href="https://linkedin.com/in/westley-kleinman-154048332" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-                <a href="https://github.com/Westley-Kleinman" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-                <!-- resume cache-bust: resume.pdf?v=20260805 (SHA256 91e94662…) -->
-                <a href="resume.pdf?v=20260805" class="nav-cta" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
-            </div>
-            <button class="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+<body id="home">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap bar">
+            <a class="logo" href="#home" aria-label="Westley Kleinman home"><svg width="66" height="32" viewBox="0 0 77 34" fill="currentColor" aria-hidden="true"><path d="M0 1h8.6l.6 20L19 1h7l1.5 20L36 1h9L29.3 33h-8.6l-1.6-18.2L10.3 33H1.5ZM47.5 1h9l-3.1 13L67 1h10L60.6 16.3 69 33H58.7L52.8 21l-2.5 2.2L48 33h-9z"/></svg></a>
+            <nav aria-label="Main" id="navigation">
+                <a href="#projects">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
         </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main id="main-content" class="main-content">
-        <!-- The orrery is a second way to navigate; all sections remain in the page below. -->
-        <section id="home" class="hero orrery-hero">
-            <div class="container hero-layout">
-                <div class="hero-text">
-                    <p class="eyebrow">Mechanical engineering / Duke University</p>
-                    <h1 class="hero-name">Westley<br>Kleinman<span class="hero-period">.</span></h1>
-                    <p class="hero-title">Mechanical systems. Product software.</p>
-                    <p class="hero-description">I build across the shop floor and the screen — from composite tooling and recycled-polymer printing to products people can use.</p>
-                    <div class="hero-actions">
-                        <a href="#experience" class="btn-primary">Explore work <span aria-hidden="true">↗</span></a>
-                        <a href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer" class="btn-secondary">Resume <span aria-hidden="true">↗</span></a>
-                    </div>
-                    <a class="hero-feature" href="re3d-internship.html">
-                        <img src="images/Re3D/feedstock-to-drone-frame.jpg" alt="Recycled canister beside the printed drone frame" width="768" height="1024" fetchpriority="high" decoding="async">
-                        <span><small>Featured work / Re:3D</small><strong>Waste feedstock → flight-ready geometry</strong><em>Explore the case study ↗</em></span>
-                    </a>
-                    <a class="hero-orbit-cue" href="#orbital-navigation">Explore the orbital navigation ↓</a>
-                </div>
-                <div class="orrery" id="orbital-navigation" aria-label="Explore the portfolio by destination">
-                    <div class="orrery-instrument" data-focus="work">
-                        <svg class="orrery-engraving" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
-                            <defs>
-                                <linearGradient id="ring-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#849895"/><stop offset=".52" stop-color="#354b50"/><stop offset="1" stop-color="#8b9d96"/></linearGradient>
-                                <radialGradient id="hub-metal"><stop offset="0" stop-color="#34454a"/><stop offset=".7" stop-color="#1b282f"/><stop offset="1" stop-color="#637679"/></radialGradient>
-                            </defs>
-                            <g class="instrument-tilt">
-                                <g transform="rotate(-16 300 260)">
-                                    <path class="engraved-axis" d="M28 260H572 M300 48V472"/>
-                                    <path class="engraved-ticks" d="M300 50v13 M300 457v13 M33 260h14 M553 260h14 M95 160l8 5 M497 355l8 5 M105 370l8-5 M487 165l8-5"/>
-                                    <path class="orbital-path orbital-path--work rear" d="M114 260 A186 106 0 0 1 486 260"/>
-                                    <path class="orbital-path orbital-path--projects rear" d="M58 260 A242 156 0 0 1 542 260"/>
-                                    <path class="orbital-path orbital-path--about rear" d="M175 260 A125 71 0 0 1 425 260"/>
-                                    <path class="orbital-path orbital-path--contact rear" d="M88 260 A212 133 0 0 1 512 260"/>
-                                    <ellipse cx="300" cy="260" rx="242" ry="156" class="orbit-shadow"/>
-                                    <circle cx="300" cy="260" r="52" class="hub-rim"/>
-                                    <circle cx="300" cy="260" r="41" class="hub-face"/>
-                                    <circle cx="300" cy="260" r="35" class="hub-inner"/>
-                                    <path class="orbital-path orbital-path--about front" d="M425 260 A125 71 0 0 1 175 260"/>
-                                    <path class="orbital-path orbital-path--work front" d="M486 260 A186 106 0 0 1 114 260"/>
-                                    <path class="orbital-path orbital-path--contact front" d="M512 260 A212 133 0 0 1 88 260"/>
-                                    <path class="orbital-path orbital-path--projects front" d="M542 260 A242 156 0 0 1 58 260"/>
-                                </g>
-                            </g>
-                        </svg>
-                        <div class="orrery-center" aria-hidden="true"><span>WK</span><small>ENGINEERING</small></div>
-                        <a class="orbit-node orbit-node--work is-selected" href="#experience" data-orbit="work" aria-current="location"><span class="node-index">01</span><span class="node-label">Work</span></a>
-                        <a class="orbit-node orbit-node--projects" href="#projects" data-orbit="projects"><span class="node-index">02</span><span class="node-label">Projects</span></a>
-                        <a class="orbit-node orbit-node--about" href="#about" data-orbit="about"><span class="node-index">03</span><span class="node-label">About</span></a>
-                        <a class="orbit-node orbit-node--contact" href="#contact" data-orbit="contact"><span class="node-index">04</span><span class="node-label">Contact</span></a>
-                    </div>
-                    <p class="orrery-hint">Hover, focus, or tap a destination · scroll for the full portfolio</p>
-                    <div class="orbit-preview" aria-live="polite">
-                        <span class="orbit-preview-index">01 / Work</span>
-                        <p class="orbit-preview-copy">Hands-on R&amp;D, testing, and manufacturing at Re:3D and Time Bicycles / Boyd Cycling.</p>
-                        <a class="orbit-preview-link" href="#experience">Explore work ↗</a>
+    </header>
+    <main id="main-content">
+        <section class="hero" aria-label="Introduction">
+            <div class="wrap hero-grid">
+                <div class="intro">
+                    <p class="eyebrow">Mechanical Engineering</p>
+                    <h1>Westley<br>Kleinman<span>.</span></h1>
+                    <p class="summary">I study mechanical engineering at <strong>Duke&nbsp;University</strong>. I’ve built a wheel impact tester and 3D-printed drone frames from recycled plastic.</p>
+                    <div class="buttons">
+                        <a class="button primary" href="#projects">View work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+                        <a class="button outline" href="#contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Get in touch</a>
                     </div>
                 </div>
+                <figure class="hub">
+                    <img src="images/hub.webp" width="1536" height="1024" fetchpriority="high" alt="Concept illustration of an exploded bicycle rear hub with a silver shell and an orange ratchet ring">
+                    <svg class="leaders" viewBox="0 0 600 400" aria-hidden="true">
+                        <path d="M226 172 144 90H55M396 124 355 49H280M505 95 560 150V227H472"/>
+                    </svg>
+                    <div class="part shell">
+                        <button type="button" disabled aria-expanded="false" aria-controls="shell-note"><span>Hub shell</span></button>
+                        <p id="shell-note" hidden>The two flanges anchor the spokes, which connect the hub to the rim.</p>
+                    </div>
+                    <div class="part ring">
+                        <button type="button" disabled aria-expanded="false" aria-controls="ring-note"><span>Ratchet ring</span></button>
+                        <p id="ring-note" hidden>The teeth engage to transmit torque when you pedal and slip past one another when you coast.</p>
+                    </div>
+                    <div class="part driver">
+                        <button type="button" disabled aria-expanded="false" aria-controls="driver-note"><span>Freehub body</span></button>
+                        <p id="driver-note" hidden>The cassette slides onto these splines. They transfer torque from the sprockets to the ratchet.</p>
+                    </div>
+                    <figcaption><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11"/></svg> Fig. 01 &nbsp;/&nbsp; Rear hub assembly</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- Work Experience -->
-        <section id="experience" class="experience bg-secondary">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Experience</span>
-                    <h2 class="section-title">Work Experience</h2>
-                    <p class="section-subtitle">
-                        Industry R&amp;D and process engineering roles in additive manufacturing and composites
-                    </p>
-                </div>
-
-                <div class="projects-grid projects-grid--two">
-                    <a href="re3d-internship.html" class="project-card">
-                        <div class="project-image">
-                            <img src="images/Re3D/feedstock-to-drone-frame.jpg" alt="Recycled plastic canister and FGF-printed drone frame from the Re:3D internship" loading="lazy" decoding="async" width="768" height="1024">
-                        </div>
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-type">R&amp;D Internship</span>
-                                <span class="project-year">2026</span>
-                            </div>
-                            <h3 class="project-title">rPP FGF Printing — Re:3D</h3>
-                            <dl class="project-evidence"><div><dt>Challenge</dt><dd>Turn used filter canisters into printable rPP.</dd></div><div><dt>Contribution</dt><dd>Developed the reclamation process, printed and validated a drone frame, restored BlackBot, and designed a beacon mount.</dd></div><div><dt>Result</dt><dd>139.7 g final frame; beacon mount designed into production.</dd></div></dl>
-                            <span class="project-read-more">Read case study ↗</span>
-                        </div>
-                    </a>
-                    <a href="boyd-cycling-internship.html" class="project-card">
-                        <div class="project-image">
-                            <img src="images/Internship/Cover_photo.jpg" alt="Carbon rim mounted in the wheel-impact test rig built at Boyd Cycling" loading="lazy" decoding="async" width="1200" height="1600">
-                        </div>
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-type">Process Internship</span>
-                                <span class="project-year">2025</span>
-                            </div>
-                            <div class="project-title-row">
-                                <h3 class="project-title project-title-compact">Boyd Cycling Internship</h3>
-                                <img src="images/Internship/boyd_logo.png" alt="" class="boyd-logo-small" aria-hidden="true" width="437" height="115">
-                            </div>
-                            <dl class="project-evidence"><div><dt>Challenge</dt><dd>Validate carbon rims and address RTM resin-flow defects.</dd></div><div><dt>Contribution</dt><dd>Built an impact rig in 72 hours and revised mold geometry.</dd></div><div><dt>Result</dt><dd>40 J UCI validation with headroom to 200 J; a path toward more consistent rims.</dd></div></dl>
-                            <span class="project-read-more">Read case study ↗</span>
-                        </div>
-                    </a>
+        <section class="wrap block" id="projects">
+            <div class="work-head">
+                <h2>Selected work</h2>
+                <div class="filters" role="group" aria-label="Filter projects" hidden>
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+                    <button type="button" data-filter="software" aria-pressed="false">Software</button>
                 </div>
             </div>
+            <div class="projects">
+                <a class="project" data-types="hardware" href="boyd-cycling-internship.html">
+                    <div class="cover">
+                        <img src="images/previews/Wheel_in_mold.webp" alt="Carbon rim in the open mold at Boyd Cycling" loading="lazy">
+                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <p class="label">Time Bicycles &amp; Boyd Cycling</p>
+                    <h3>Carbon wheel testing</h3>
+                    <p>I built an impact rig in 72 hours for 40 J rim tests, with capacity for drops up to 200 J.</p>
+                </a>
+                <a class="project" data-types="hardware" href="re3d-internship.html">
+                    <div class="cover">
+                        <img src="images/Re3D/final-drone-frame-scale.jpg" alt="Black recycled plastic drone frame on a bench scale" loading="lazy">
+                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <p class="label">Re:3D</p>
+                    <h3>Recycled drone frame</h3>
+                    <p>I printed a frame from reclaimed plastic and used SolidWorks FEA to check loads at full throttle.</p>
+                </a>
+                <a class="project" data-types="hardware software" href="monte-3d-maps.html">
+                    <div class="cover">
+                        <img src="images/previews/monte-product-hero.webp" alt="A 3D-printed white mountain with color-coded ski trails" loading="lazy">
+                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <p class="label">Monte</p>
+                    <h3>3D terrain maps</h3>
+                    <p>I built a pipeline that turns real trail data into interactive previews and 3D-printed maps.</p>
+                </a>
+                <a class="project" data-types="hardware" href="egr101-automated-bucket-washer.html">
+                    <div class="cover">
+                        <img src="images/previews/GroupPhoto_EGR101.webp" alt="Our four-person team with the bucket washer at the design showcase" loading="lazy">
+                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <p class="label">CompostNow</p>
+                    <h3>Bucket washing system</h3>
+                    <p>I led testing for a two-stage washer that cut cleaning time by 43% and reduced staffing from four people to one.</p>
+                </a>
+                <a class="project" data-types="software" href="duke-cycling.html">
+                    <div class="cover">
+                        <img src="images/previews/start_line.webp" alt="Cyclists gathered at the start of a race" loading="lazy">
+                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <p class="label">Duke Club Cycling</p>
+                    <h3>Club ride platform</h3>
+                    <p>I led a club of 50+ cyclists and built a site for proposing rides, finding routes, and planning races.</p>
+                </a>
+                <a class="project" data-types="software" href="ai-side-quests.html">
+                    <div class="cover">
+                        <img src="images/previews/blackjack-preview.webp" alt="Blackjack training table running in a browser" loading="lazy">
+                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <p class="label">Independent</p>
+                    <h3>Multiplayer games</h3>
+                    <p>I built an online blackjack trainer and a local kart racer that uses players’ phones as controllers.</p>
+                </a>
+            </div>
+            <span role="status" class="sr-only"></span>
         </section>
 
-        <!-- Projects -->
-        <section id="projects" class="projects">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Portfolio</span>
-                    <h2 class="section-title">Projects</h2>
-                    <p class="section-subtitle">
-                        Venture builds, design coursework, leadership software, and game experiments outside formal internships
-                    </p>
-                </div>
-
-                <div class="projects-grid projects-grid--four">
-                    <a href="monte-3d-maps.html" class="project-card">
-                        <div class="project-image">
-                            <img src="images/Monte/monte-product-hero.jpg" alt="Monte 3D-printed topographic trail map of a mountain" loading="lazy" decoding="async" width="1400" height="1200">
+        <section class="tint" id="experience">
+            <div class="wrap block split">
+                <h2>Experience</h2>
+                <div class="jobs">
+                    <a class="job" href="re3d-internship.html">
+                        <div>
+                            <h3>Re:3D <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+                            <p class="role">R&amp;D Engineering Intern</p>
+                            <p>Developed recycled polymer print profiles, restored a large-format printer, and designed a probe mount adopted for production.</p>
                         </div>
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-type">Venture</span>
-                                <span class="project-year">2021-Present</span>
-                            </div>
-                            <h3 class="project-title">Monte</h3>
-                            <dl class="project-evidence"><div><dt>Challenge</dt><dd>Turn terrain and trail data into physical maps people can buy.</dd></div><div><dt>Contribution</dt><dd>Built the storefront, live 3D preview, and GIS-to-STL production pipeline.</dd></div><div><dt>Result</dt><dd>Monte is a live direct-to-consumer brand at monte3d.com.</dd></div></dl>
-                            <span class="project-read-more">Read case study ↗</span>
-                        </div>
+                        <div class="dates">May – Aug 2026<br> Austin, TX</div>
                     </a>
-                    <a href="egr101-automated-bucket-washer.html" class="project-card">
-                        <div class="project-image">
-                            <img src="images/EGR101/GroupPhoto_EGR101.jpg" alt="The four-person EGR 101 team with the finished bucket washing prototype" loading="lazy" decoding="async" width="1400" height="1050">
+                    <a class="job" href="boyd-cycling-internship.html">
+                        <div>
+                            <h3>Time Bicycles &amp; Boyd Cycling <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+                            <p class="role">Process Optimization &amp; Test Engineering Intern</p>
+                            <p>Built a wheel impact tester and revised carbon rim molds to improve resin distribution.</p>
                         </div>
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-type">EGR101 Design</span>
-                                <span class="project-year">2024</span>
-                            </div>
-                            <h3 class="project-title">Bucket Washing Mechanism</h3>
-                            <dl class="project-evidence"><div><dt>Challenge</dt><dd>CompostNow needed a faster way to clean buckets.</dd></div><div><dt>Contribution</dt><dd>Led testing for a two-device rinse-and-brush system.</dd></div><div><dt>Result</dt><dd>43% less cleaning time; operators reduced from four to one.</dd></div></dl>
-                            <span class="project-read-more">Read case study ↗</span>
-                        </div>
+                        <div class="dates">May – Aug 2025<br> Greenville, SC</div>
                     </a>
-                    <a href="duke-cycling.html" class="project-card">
-                        <div class="project-image project-image--logo">
-                            <div class="duke-card">
-                                <img src="images/Extras/duke_logo.png" alt="" class="duke-card-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                <span class="duke-card-text">DukeCycling.dev</span>
-                            </div>
+                    <a class="job" href="monte-3d-maps.html">
+                        <div>
+                            <h3>Monte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+                            <p class="role">Founder</p>
+                            <p>Started a 3D map business at 15. I run the storefront and develop the software and manufacturing process for each map.</p>
                         </div>
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-type">Leadership</span>
-                                <span class="project-year">2025-2026</span>
-                            </div>
-                            <h3 class="project-title">Duke Club Cycling</h3>
-                            <dl class="project-evidence"><div><dt>Challenge</dt><dd>Club rides and race information were scattered.</dd></div><div><dt>Contribution</dt><dd>Led the club and built DukeCycling.dev as a shared hub.</dd></div><div><dt>Result</dt><dd>Supported ride planning and member resources during my term.</dd></div></dl>
-                            <span class="project-read-more">Read case study ↗</span>
-                        </div>
+                        <div class="dates">2021 – present</div>
                     </a>
-                    <a href="ai-side-quests.html" class="project-card">
-                        <div class="project-image project-image--games">
-                            <div class="games-card-art" aria-hidden="true">
-                                <span class="games-card-playing-card">A<span>♠</span></span>
-                                <span class="games-card-plus">+</span>
-                                <span class="games-card-kart"><i class="fas fa-flag-checkered"></i></span>
-                            </div>
+                    <a class="job" href="duke-cycling.html">
+                        <div>
+                            <h3>Duke Club Cycling <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+                            <p class="role">President &amp; Lead Safety Officer</p>
+                            <p>Managed club finances, race planning, and rider safety. I also developed the club’s ride scheduling platform.</p>
                         </div>
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-type">Game Experiments</span>
-                            </div>
-                            <h3 class="project-title">AI Side Quests</h3>
-                            <dl class="project-evidence"><div><dt>Challenge</dt><dd>Explore game mechanics in small, playful builds.</dd></div><div><dt>Contribution</dt><dd>Made a blackjack trainer and Lantern Kart Rally.</dd></div><div><dt>Result</dt><dd>Blackjack plays online; the kart racer runs locally.</dd></div></dl>
-                            <span class="project-read-more">Read case study ↗</span>
-                        </div>
+                        <div class="dates">Aug 2025 – Aug 2026<br> Durham, NC</div>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">About Me</span>
-                    <h2 class="section-title">Background</h2>
-                    <p class="section-subtitle">
-                        Design, manufacturing, and shipping products
-                    </p>
-                </div>
-                
-                <div class="about-content">
-                    <div class="about-text">
-                        <div class="text-block">
-                            <h3>At Duke</h3>
-                            <p>
-                                B.S. Mechanical Engineering with an Innovation &amp; Entrepreneurship certificate, expected May 2028 (3.88 GPA). Focus: CAD-to-shop execution, process data, and product software that supports physical goods.
-                            </p>
-                        </div>
-                        
-                        <div class="text-block">
-                            <h3>How I Work</h3>
-                            <p>
-                                Start from the constraint - 72 hours for a test rig, resin flow defects in RTM, contaminated waste plastic that has to become printable feedstock - then build and validate against a measurable outcome.
-                            </p>
-                        </div>
-                        
-                        <div class="text-block">
-                            <h3>Experience</h3>
-                            <p>
-                                Re:3D (rPP reclamation and FGF process development); Time Bicycles &amp; Boyd Cycling (RTM + impact testing); Monte founder (monte3d.com); Duke Club Cycling president (DukeCycling.dev). Shop floor, full-stack product, and team ops.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <div class="about-skills">
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <img src="images/Extras/duke_logo.png" alt="" class="timeline-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                </div>
-                                <div class="timeline-date">2024-2028</div>
-                                <div class="timeline-content">
-                                    <h4>Duke University</h4>
-                                    <p>B.S. Mechanical Engineering + Innovation &amp; Entrepreneurship Certificate &middot; 3.88 GPA &middot; expected May 2028</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <span class="timeline-logo timeline-logo--text" aria-hidden="true">Re:3D</span>
-                                </div>
-                                <div class="timeline-date">May-Aug 2026</div>
-                                <div class="timeline-content">
-                                    <h4>Re:3D - R&amp;D Engineering Intern</h4>
-                                    <p>rPP reclamation and FGF print process development on large-format printers · Austin, TX</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <img src="images/Extras/duke_logo.png" alt="" class="timeline-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                </div>
-                                <div class="timeline-date">Aug 2025-Aug 2026</div>
-                                <div class="timeline-content">
-                                    <h4>Duke Club Cycling - President / Lead Safety Officer</h4>
-                                    <p>Executive planning and safety operations with development pathways for entry-level riders; built DukeCycling.dev</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <img src="images/Internship/time_logo.jpeg" alt="" class="timeline-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                </div>
-                                <div class="timeline-date">May-Aug 2025</div>
-                                <div class="timeline-content">
-                                    <h4>Time Bicycles / Boyd Cycling - Process Optimization &amp; Test Engineering Intern</h4>
-                                    <p>RTM mold overhaul and a custom wheel-impact rig validated to the 40 J UCI standard · Greenville, SC</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <img src="images/Extras/duke_logo.png" alt="" class="timeline-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                </div>
-                                <div class="timeline-date">2024</div>
-                                <div class="timeline-content">
-                                    <h4>EGR 101 - Bucket Washing System, Lead Test Engineer</h4>
-                                    <p>CompostNow cleaning system with a four-person team; cut cleaning time 43% and operators from four to one</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <img src="images/Extras/maccabiusa.png" alt="" class="timeline-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                </div>
-                                <div class="timeline-date">2024-2025</div>
-                                <div class="timeline-content">
-                                    <h4>MaccabiUSA Pan-American Athlete</h4>
-                                    <p>One of three athletes selected to represent MaccabiUSA in road cycling at the Pan-American Games in Buenos Aires</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <img src="images/Monte/monte_logo.png" alt="" class="timeline-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                </div>
-                                <div class="timeline-date">2021-Present</div>
-                                <div class="timeline-content">
-                                    <h4>Monte - Founder</h4>
-                                    <p>monte3d.com - Next.js / Three.js e-commerce for 3D-printed trail maps; GIS-to-STL production pipeline</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <span class="timeline-logo timeline-logo--icon" aria-hidden="true"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
-                                </div>
-                                <div class="timeline-date">2021-2024</div>
-                                <div class="timeline-content">
-                                    <h4>CyberPatriot - Team Founder, 3x State Champion</h4>
-                                    <p>Founded a high school cybersecurity program and built training for 15+ members across three teams</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon">
-                                    <img src="images/Extras/nica_logo.png" alt="" class="timeline-logo" aria-hidden="true" loading="lazy" decoding="async">
-                                </div>
-                                <div class="timeline-date">2020-2024</div>
-                                <div class="timeline-content">
-                                    <h4>NICA Arkansas League</h4>
-                                    <p>High school mountain biking</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section class="wrap block split" id="about">
+            <div>
+                <h2>About me</h2>
+                <img class="portrait" src="images/previews/headshot.webp" alt="Westley Kleinman" loading="lazy" width="800" height="800">
             </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Contact</span>
-                    <h2 class="section-title">Get In Touch</h2>
-                    <p class="section-subtitle">
-                        Open to engineering internships and collaborations.
-                    </p>
-                </div>
-                
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <div class="contact-items-grid">
-                            <div class="contact-item">
-                                <div class="contact-icon" aria-hidden="true">
-                                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                                </div>
-                                <div class="contact-details">
-                                    <h3>Email</h3>
-                                    <a href="mailto:westley.kleinman@duke.edu">westley.kleinman@duke.edu</a>
-                                </div>
-                            </div>
-                            
-                            <div class="contact-item">
-                                <div class="contact-icon" aria-hidden="true">
-                                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                </div>
-                                <div class="contact-details">
-                                    <h3>Location</h3>
-                                    <span>Duke University, Durham, NC</span>
-                                </div>
-                            </div>
-                            
-                            <div class="contact-item">
-                                <div class="contact-icon" aria-hidden="true">
-                                    <i class="fas fa-file-alt" aria-hidden="true"></i>
-                                </div>
-                                <div class="contact-details">
-                                    <h3>Resume</h3>
-                                    <a href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">Download PDF</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="social-links">
-                            <a href="https://linkedin.com/in/westley-kleinman-154048332" target="_blank" rel="noopener noreferrer" class="social-link">
-                                <i class="fab fa-linkedin" aria-hidden="true"></i>
-                                <span>LinkedIn</span>
-                            </a>
-                            <a href="https://github.com/Westley-Kleinman" target="_blank" rel="noopener noreferrer" class="social-link">
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <h3>Duke University</h3>
+                <p class="role">B.S. in Mechanical Engineering · Expected May 2028</p>
+                <p>Innovation &amp; Entrepreneurship Certificate · 3.88 GPA</p>
+                <p class="bio">I grew up racing mountain bikes in Arkansas and was one of three cyclists selected to represent Maccabi USA at the Pan-American Games in Buenos Aires. As a rider, I wanted to know how much of a hit a lightweight wheel could take. At Boyd, I got to build the machine to find out.</p>
+                <p class="bio">Before Duke, I founded a CyberPatriot team and developed training for more than 15 students across three teams. We won three state championships.</p>
+                <dl class="skills">
+                    <div><dt>Design &amp; analysis</dt><dd>SolidWorks, finite element analysis (FEA), Fusion 360</dd></div>
+                    <div><dt>Manufacturing</dt><dd>Composite molding, pellet extrusion, 3D printing, welding</dd></div>
+                    <div><dt>Software</dt><dd>Python, GDAL, Blender, TypeScript, Next.js, Three.js</dd></div>
+                </dl>
+                <a class="text-link" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">View resume (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
         </section>
     </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-left">
-                    <div class="footer-logo">
-                        <span class="logo-text">WK</span>
-                    </div>
-                    <p class="footer-text">
-                        Mechanical Engineering Student at Duke University.<br>
-                        Building mechanical systems and product software.
-                    </p>
-                </div>
-                <div class="footer-right">
-                    <div class="footer-links">
-                        <a href="#home">Home</a>
-                        <a href="#experience">Work</a>
-                        <a href="#projects">Projects</a>
-                        <a href="#about">About</a>
-                        <a href="#contact">Contact</a>
-                        <a href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Westley Kleinman. All rights reserved.</p>
+    <footer id="contact">
+        <div class="wrap">
+            <h2>Get in touch<span>.</span></h2>
+            <p>I’m open to mechanical engineering roles and internships.</p>
+            <a class="address" href="mailto:westley.kleinman@duke.edu">westley.kleinman@duke.edu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="foot-links">
+                <a class="text-link" href="https://linkedin.com/in/westley-kleinman-154048332" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="text-link" href="https://github.com/Westley-Kleinman" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="text-link" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="back-top" href="#home">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
             </div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

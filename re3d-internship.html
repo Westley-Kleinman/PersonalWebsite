@@ -1,358 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Re:3D R&amp;D Engineering Internship (May–Aug 2026, Austin TX) — rPP FGF drone frames from recycled feedstock, BlackBot printer restoration, and Beacon Mount for Linear Rail (BMLR) designed into production by Westley Kleinman.">
-    <meta name="keywords" content="Re:3D, rPP, recycled polypropylene, FGF pellet printing, drone frame, BlackBot, BMLR, beacon mount, Klipper, Austin, Westley Kleinman">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recycled drone frame | Westley Kleinman</title>
+    <meta name="description" content="I developed a process to turn used M61 filter canisters into printable polypropylene. To see how that plastic performed in a structural part, I designed and printed a drone frame.">
     <meta name="author" content="Westley Kleinman">
-    <title>Re:3D Internship - rPP FGF Printing &amp; BlackBot | Westley Kleinman</title>
-    <link rel="icon" type="image/png" sizes="512x512" href="images/Extras/headshot.png?v=20260323">
-    <link rel="icon" type="image/png" sizes="192x192" href="images/Extras/headshot.png?v=20260323">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/Extras/headshot.png?v=20260323">
-    <link rel="apple-touch-icon" href="images/Extras/headshot.png?v=20260323">
-    <meta name="theme-color" content="#101820">
-    
-    <link rel="stylesheet" href="styles.css?v=12">
-    <link rel="stylesheet" href="theme.css?v=2">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <meta property="og:title" content="Recycled drone frame | Westley Kleinman">
+    <meta property="og:description" content="I developed a process to turn used M61 filter canisters into printable polypropylene. To see how that plastic performed in a structural part, I designed and printed a drone frame.">
+    <meta property="og:image" content="https://westleykleinman.com/images/Re3D/final-drone-frame-scale.jpg">
+    <link rel="icon" href="images/wk.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/Extras/headshot.png">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=14">
+    <script defer src="script.js?v=14"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9XCECK2SGS"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-9XCECK2SGS');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9XCECK2SGS');
     </script>
-    <style>
-        /* Re:3D teal accent. Card structure lives in styles.css. */
-        .specs-card--dark {
-            --specs-grad-a: #0f766e;
-            --specs-grad-b: #134e4a;
-            --specs-accent: #5eead4;
-        }
-    </style>
 </head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html" class="logo-text">WK</a>
-            </div>
-            <div class="nav-menu">
-                <a href="index.html#home" class="nav-link">Home</a>
-                <a href="index.html#experience" class="nav-link active">Work</a>
-                <a href="index.html#projects" class="nav-link">Projects</a>
-                <a href="index.html#about" class="nav-link">About</a>
-                <a href="index.html#contact" class="nav-link">Contact</a>
-                <a href="https://linkedin.com/in/westley-kleinman-154048332" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-                <a href="https://github.com/Westley-Kleinman" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-                <a href="resume.pdf?v=20260805" class="nav-cta" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
-            </div>
-            <button class="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
+<body id="home">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap bar">
+            <a class="logo" href="index.html#home" aria-label="Westley Kleinman home"><svg width="66" height="32" viewBox="0 0 77 34" fill="currentColor" aria-hidden="true"><path d="M0 1h8.6l.6 20L19 1h7l1.5 20L36 1h9L29.3 33h-8.6l-1.6-18.2L10.3 33H1.5ZM47.5 1h9l-3.1 13L67 1h10L60.6 16.3 69 33H58.7L52.8 21l-2.5 2.2L48 33h-9z"/></svg></a>
+            <nav aria-label="Main" id="navigation">
+                <a href="index.html#projects">Work</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <a class="button dark resume" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
         </div>
-    </nav>
-
-    <main id="main-content" class="main-content">
-        <section class="project-hero">
-            <div class="container">
-                <div class="project-hero-content">
-                    <div class="project-hero-text">
-                        <div class="project-breadcrumb">
-                            <a href="index.html">Portfolio</a>
-                            <span>/</span>
-                            <span>Re:3D Internship</span>
-                        </div>
-                        <h1 class="hero-name">Re:3D Internship</h1>
-                        <p class="hero-subtitle">Research &amp; Development Engineering Intern · Austin, TX · May–Aug 2026</p>
-                        <p class="hero-description">
-                            rPP FGF work from recycled feedstock to printed drone frames, BlackBot printer restoration and calibration, and a Beacon Mount for Linear Rail (BMLR) designed for production.
-                        </p>
+    </header>
+    <main id="main-content">
+        <article class="case">
+            <div class="tint">
+                <div class="wrap case-grid">
+                    <div>
+                        <a class="return text-link" href="index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg> All work</a>
+                        <p class="eyebrow">Re:3D</p>
+                        <h1>Recycled drone frame<span>.</span></h1>
+                        <p class="role">Research &amp; Development Engineering Intern</p>
+                        <p class="dates">May – Aug 2026 · Austin, TX</p>
+                        <p class="lead">I developed a process to turn used M61 filter canisters into printable polypropylene. To see how that plastic performed in a structural part, I designed and printed a drone frame.</p>
                     </div>
-                    <div class="project-image project-image--annotated">
-                        <div class="annotated-project-image">
-                            <img src="images/Re3D/feedstock-to-drone-frame.jpg" alt="Recycled plastic canister beside the FGF-printed black drone frame made from reclaimed material" width="768" height="1024" decoding="async">
-                            <button type="button" class="annotation-pin annotation-pin--feedstock" data-annotation="feedstock" aria-label="Inspect reclaimed feedstock" aria-pressed="true">1</button>
-                            <button type="button" class="annotation-pin annotation-pin--frame" data-annotation="frame" aria-label="Inspect printed drone frame" aria-pressed="false">2</button>
+                    <figure>
+                        <div class="photo">
+                            <img src="images/Re3D/final-drone-frame-scale.jpg" width="768" height="1024" alt="Black recycled plastic drone frame on a bench scale" fetchpriority="high">
                         </div>
-                        <div class="annotation-notes" aria-label="Design notes for the photograph">
-                            <button type="button" class="annotation-note" data-annotation="feedstock" aria-pressed="true"><strong>01 / Reclaimed feedstock</strong>Used filter canisters were processed into printable recycled polypropylene.</button>
-                            <button type="button" class="annotation-note" data-annotation="frame" aria-pressed="false"><strong>02 / Printed frame</strong>Geometry was iterated for FGF bead shape, warp, and layer adhesion; the final frame weighed 139.7 g.</button>
-                        </div>
-                    </div>
+                    </figure>
                 </div>
             </div>
-        </section>
+            <div class="wrap">
+                <dl class="facts">
+                    <div><dt>Mass of the pictured frame</dt><dd>139.7 g</dd></div>
+                    <div><dt>Simulated factor of safety</dt><dd>~3.4×</dd></div>
+                    <div><dt>Pellet printing process</dt><dd>FGF</dd></div>
+                </dl>
 
-        <section class="case-brief" aria-label="Project at a glance"><div class="container"><p class="case-kicker">At a glance / re3d internship</p><dl><div><dt>Context</dt><dd>Reclaim used filter canisters as printable recycled polypropylene.</dd></div><div><dt>Role</dt><dd>R&amp;D Engineering Intern, Re:3D.</dd></div><div><dt>Process</dt><dd>Develop feedstock and FGF print profiles; restore BlackBot; design a beacon mount.</dd></div><div><dt>Technical decision</dt><dd>Iterate drone-frame geometry for FGF behavior and check loads in SolidWorks FEA.</dd></div><div><dt>Result</dt><dd>139.7 g final frame iteration; beacon mount designed into production.</dd></div></dl></div></section>
-        <nav class="case-index" aria-label="On this page"><div class="container case-index-inner"><span class="case-index-title">In this case study</span><div class="case-index-links"><a href="#overview">Overview</a><a href="#drone-pipeline">Recycled Polymer → Drone Frame</a><a href="#blackbot">BlackBot Restoration</a><a href="#bmlr">Beacon Mount for Linear Rail</a><a href="#outcomes">Outcomes</a></div></div></nav>
-
-
-        <section class="project-section" id="overview">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Overview</h2>
-                    <p class="section-subtitle">
-                        Closing the loop from waste polymer to functional parts on large-format FGF printers
-                    </p>
-                </div>
-
-                <div class="project-overview-grid">
-                    <div class="overview-content">
-                        <h3>Role</h3>
-                        <p>
-                            At Re:3D in Austin I worked R&amp;D across material reclamation, FGF print process development, and machine recovery. The through-line was getting reclaimed polypropylene into reliable prints, then proving the machines and tooling around that process.
-                        </p>
-
-                        <h3>Focus</h3>
-                        <p>
-                            Three threads defined the summer: an rPP drone-frame pipeline from canister feedstock to weighed print iterations, restoring and dialing in BlackBot, and designing the Beacon Mount for Linear Rail now entering production.
-                        </p>
+                <section class="chapter" id="drone-pipeline">
+                    <div>
+                        <p class="label">01 / 04</p>
+                        <h2>From canister to pellet</h2>
+                        <p><span id="overview">The canister bodies contained usable polypropylene, but adhesive and other contaminants made the raw material unsuitable for printing. I removed the residue and granulated the cleaned plastic to feed a pellet printer.</span></p>
+                        <p>Fused granulate fabrication (FGF) let me print directly from the granules without first extruding a spool of filament. I developed print profiles as I observed how the reclaimed material flowed, cooled, and bonded.</p>
                     </div>
-
-                    <div class="overview-specs">
-                        <div class="specs-card specs-card--dark">
-                            <h4>Summer Scope</h4>
-                            <div class="achievement-list">
-                                <div class="achievement-item">
-                                    <i class="fas fa-recycle" aria-hidden="true"></i>
-                                    <span>rPP reclamation → FGF prints</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-helicopter" aria-hidden="true"></i>
-                                    <span>Drone frame DFM &amp; weight checks</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-print" aria-hidden="true"></i>
-                                    <span>BlackBot restoration</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-industry" aria-hidden="true"></i>
-                                    <span>BMLR into production</span>
-                                </div>
+                    <div class="media">
+                        <figure>
+                            <div class="photo">
+                                <img src="images/Re3D/feedstock-to-drone-frame.jpg" width="768" height="1024" alt="An M61 canister behind a frame printed from reclaimed polypropylene." loading="lazy">
                             </div>
-                        </div>
+                            <figcaption>An M61 canister behind a frame printed from reclaimed polypropylene.</figcaption>
+                        </figure>
                     </div>
-                </div>
-            </div>
-        </section>
+                </section>
 
-        <section class="project-section bg-secondary" id="drone-pipeline">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Recycled Polymer → Drone Frame</h2>
-                    <p class="section-subtitle">From filter-canister feedstock to a weighed FGF print iteration</p>
-                </div>
-
-                <div class="project-overview-grid">
-                    <div class="overview-content">
-                        <h3>Reclamation</h3>
-                        <p>
-                            Spent military filter canisters are a steady polypropylene waste stream, but adhesives and contaminants make them unprintable as-received. I worked the reclamation path — clean the canister bodies, granulate to rPP pellet feedstock sized for fused granulate fabrication — so the material could run on Re:3D’s pellet printers without virgin resin.
-                        </p>
-
-                        <h3>Frame Design &amp; Validation</h3>
-                        <p>
-                            Reclaimed rPP does not behave like virgin filament. I iterated drone-frame geometry for FGF warp, bead geometry, and layer adhesion, and checked structural loads in SolidWorks FEA (~3.4× factor of safety at max throttle). Final printed iteration: 139.7 g on the scale.
-                        </p>
-
-                        <h3>Publication</h3>
-                        <p>
-                            Co-author on a publication related to this drone work, currently under Department of War (DOW) review. Public link coming soon once cleared.
-                        </p>
+                <section class="chapter" id="outcomes">
+                    <div>
+                        <p class="label">02 / 04</p>
+                        <h2>Designing for the printer</h2>
+                        <p>The width of each extruded bead limited how fine a feature I could print. I iterated the frame geometry to account for bead size, warping, and adhesion between layers.</p>
+                        <p>I used SolidWorks finite element analysis to check the frame under a maximum-throttle load case. The model predicted a factor of safety of about 3.4. The print on the scale weighed 139.7 g.</p>
+                        <p>I also co-authored a paper on the drone work, which is under review.</p>
                     </div>
-
-                    <div class="overview-specs">
-                        <div class="specs-card specs-card--dark">
-                            <h4>Frame Results</h4>
-                            <div class="spec-grid">
-                                <div class="spec-item">
-                                    <span class="spec-label">Material</span>
-                                    <span class="spec-value">Reclaimed rPP</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Measured mass</span>
-                                    <span class="spec-value">139.7 g</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Factor of Safety</span>
-                                    <span class="spec-value">~3.4× at max throttle</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Analysis</span>
-                                    <span class="spec-value">SolidWorks FEA</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Process</span>
-                                    <span class="spec-value">FGF pellet printing</span>
-                                </div>
+                    <div class="media">
+                        <figure>
+                            <div class="photo">
+                                <img src="images/Re3D/final-drone-frame-scale.jpg" width="768" height="1024" alt="The printed frame on the bench scale, reading 139.7 g." loading="lazy">
                             </div>
-                        </div>
+                            <figcaption>The printed frame on the bench scale, reading 139.7 g.</figcaption>
+                        </figure>
                     </div>
-                </div>
+                </section>
 
-                <div class="project-image-grid overview-grid-top-margin">
-                    <div class="analysis-image">
-                        <img src="images/Re3D/feedstock-to-drone-frame.jpg" alt="Black filter canister feedstock standing behind the FGF-printed drone frame on a metal workbench" loading="lazy" decoding="async" width="768" height="1024">
-                        <div class="analysis-caption">Feedstock → Frame</div>
-                        <p class="analysis-desc">Recycled canister feedstock beside the printed drone frame made from reclaimed rPP.</p>
+                <section class="chapter" id="blackbot">
+                    <div>
+                        <p class="label">03 / 04</p>
+                        <h2>Restoring BlackBot</h2>
+                        <p>Several large-format printers were sitting idle. I traced faults across the fleet to Klipper microcontroller errors, failed stepper drivers, and mechanical wear.</p>
+                        <p>After the hardware and firmware repairs on BlackBot, I used a small calibration boat to inspect layer consistency, bridges, and overhangs before returning the machine to production.</p>
                     </div>
-                    <div class="analysis-image">
-                        <img src="images/Re3D/final-drone-frame-scale.jpg" alt="Final FGF drone frame on a digital scale reading 139.7 grams" loading="lazy" decoding="async" width="768" height="1024">
-                        <div class="analysis-caption">Final Iteration</div>
-                        <p class="analysis-desc">Weight validation of the last frame iteration — 139.7 g on the bench scale.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="project-section" id="blackbot">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">BlackBot Restoration</h2>
-                    <p class="section-subtitle">Bringing a large-format printer back into reliable production</p>
-                </div>
-
-                <div class="two-col-wide-grid">
-                    <div class="analysis-image">
-                        <img src="images/Re3D/blackbot-benchy.jpg" alt="Blue 3DBenchy calibration print on the BlackBot build plate after restoration" loading="lazy" decoding="async" width="768" height="1024">
-                        <div class="analysis-caption">Calibration Print</div>
-                        <p class="analysis-desc">Benchy after BlackBot repair and tuning — clean layers, bridges, and overhangs.</p>
-                    </div>
-
-                    <div class="project-text-content">
-                        <div class="overview-content">
-                            <h3>Machine Recovery</h3>
-                            <p>
-                                A large part of the summer was diagnosing and repairing idle printers — Klipper MCU faults, stepper issues, mechanical wear — and returning them to production with upgraded components. BlackBot was the long-running restoration target.
-                            </p>
-                            <h3>Dialed In</h3>
-                            <p>
-                                After hardware and firmware work, calibration prints confirmed the machine was back within tolerance. The blue Benchy is a quick visual check that extrusion, motion, and cooling were aligned for production work again.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="project-section bg-secondary" id="bmlr">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Beacon Mount for Linear Rail</h2>
-                    <p class="section-subtitle">Custom sensor mount — design through production adoption</p>
-                </div>
-
-                <div class="two-col-wide-grid">
-                    <div class="project-text-content">
-                        <div class="overview-content">
-                            <h3>BMLR</h3>
-                            <p>
-                                Designed the Beacon Mount for Linear Rail (BMLR) to hold a beacon probe on toolheads that ride linear rails. The mount positions the sensor board cleanly next to the hotend without fighting the existing carriage hardware.
-                            </p>
-                            <h3>Into Production</h3>
-                            <p>
-                                The part moved from a shop fix into a production component for machines at Re:3D — design intent validated on the toolhead, then adopted for repeat builds rather than one-off prints.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="analysis-image">
-                        <img src="images/Re3D/bmlr-beacon-mount.jpg" alt="Custom 3D-printed Beacon Mount for Linear Rail holding a green beacon sensor board on a printer toolhead" loading="lazy" decoding="async" width="1024" height="768">
-                        <div class="analysis-caption">BMLR on Toolhead</div>
-                        <p class="analysis-desc">Custom beacon mount installed on a linear-rail carriage — designed here, now going into production.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="project-section" id="outcomes">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Outcomes</h2>
-                    <p class="section-subtitle">What the summer produced</p>
-                </div>
-                <div class="project-overview-grid">
-                    <div class="overview-content">
-                        <h3>Closed Material Loop</h3>
-                        <p>
-                            Reclamation work turned a waste canister stream into printable rPP, then into functional FGF drone frames with measured mass and FEA-backed load margin.
-                        </p>
-                        <h3>Machines and Tooling</h3>
-                        <p>
-                            BlackBot returned to calibrated production use, and BMLR shipped from a custom design into the production parts list for linear-rail machines.
-                        </p>
-                    </div>
-                    <div class="overview-specs">
-                        <div class="specs-card specs-card--dark">
-                            <h4>Highlights</h4>
-                            <div class="achievement-list">
-                                <div class="achievement-item">
-                                    <i class="fas fa-recycle" aria-hidden="true"></i>
-                                    <span>Waste canister → rPP feedstock</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-weight-hanging" aria-hidden="true"></i>
-                                    <span>139.7 g final frame iteration</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-file-lines" aria-hidden="true"></i>
-                                    <span>Publication under DOW review — coming soon</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>
-                                    <span>BlackBot restored &amp; calibrated</span>
-                                </div>
-                                <div class="achievement-item">
-                                    <i class="fas fa-industry" aria-hidden="true"></i>
-                                    <span>BMLR design → production</span>
-                                </div>
+                    <div class="media">
+                        <figure>
+                            <div class="photo">
+                                <img src="images/Re3D/blackbot-benchy.jpg" width="768" height="1024" alt="A calibration print on BlackBot after repairs and tuning." loading="lazy">
                             </div>
-                        </div>
+                            <figcaption>A calibration print on BlackBot after repairs and tuning.</figcaption>
+                        </figure>
                     </div>
-                </div>
-                <p class="text-center back-link-row">
-                    <a href="index.html#projects" class="back-link">&larr; Back to projects</a>
-                </p>
-            </div>
-        </section>
+                </section>
 
-        <aside class="case-next"><div class="container case-next-inner"><div><small>Continue exploring</small><a href="boyd-cycling-internship.html">Time Bicycles / Boyd Cycling ↗</a></div><a class="back-link" href="index.html#projects">← All projects</a></div></aside>
+                <section class="chapter" id="bmlr">
+                    <div>
+                        <p class="label">04 / 04</p>
+                        <h2>A mount for production</h2>
+                        <p>The Beacon probe needed to sit beside the hotend without interfering with the hardware on the linear-rail carriage. I designed a mount around the space available on the existing toolhead.</p>
+                        <p>Re:3D adopted the mount for production builds after I checked its fit on the machine.</p>
+                    </div>
+                    <div class="media">
+                        <figure>
+                            <div class="photo">
+                                <img src="images/Re3D/bmlr-beacon-mount.jpg" width="1024" height="768" alt="The probe mount installed beside the hotend." loading="lazy">
+                            </div>
+                            <figcaption>The probe mount installed beside the hotend.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <a class="next" href="monte-3d-maps.html">
+                    <span class="label">Next project</span>
+                    <strong>3D terrain maps <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong>
+                </a>
+            </div>
+        </article>
     </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-left">
-                    <div class="footer-logo">
-                        <a href="index.html" class="logo-text">WK</a>
-                    </div>
-                    <p class="footer-text">
-                        Mechanical Engineering Student at Duke University.<br>
-                        Building mechanical systems and product software.
-                    </p>
-                </div>
-                <div class="footer-right">
-                    <div class="footer-links">
-                        <a href="index.html">Home</a>
-                        <a href="index.html#experience">Work</a>
-                        <a href="index.html#projects">Projects</a>
-                        <a href="index.html#about">About</a>
-                        <a href="index.html#contact">Contact</a>
-                        <a href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Westley Kleinman. All rights reserved.</p>
+    <footer id="contact">
+        <div class="wrap">
+            <h2>Get in touch<span>.</span></h2>
+            <p>I’m open to mechanical engineering roles and internships.</p>
+            <a class="address" href="mailto:westley.kleinman@duke.edu">westley.kleinman@duke.edu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="foot-links">
+                <a class="text-link" href="https://linkedin.com/in/westley-kleinman-154048332" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="text-link" href="https://github.com/Westley-Kleinman" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="text-link" href="resume.pdf?v=20260805" target="_blank" rel="noopener noreferrer">Resume (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="back-top" href="#home">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
             </div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
